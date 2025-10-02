@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://5en8jn4kxyvg"]
+
+[sub_resource type="TileSet" id="TileSet_bptlg"]
+
+[node name="Node2D" type="TileMapLayer"]
+tile_set = SubResource("TileSet_bptlg")
