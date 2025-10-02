@@ -278,3 +278,5 @@ hframes = 7
 libraries = {
 &"": SubResource("AnimationLibrary_mubo2")
 }
+
+[node name="Camera2D" type="Camera2D" parent="."]
