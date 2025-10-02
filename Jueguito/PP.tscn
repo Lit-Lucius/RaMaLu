@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://bdxibd28nv1rr"]
+[gd_scene load_steps=24 format=3 uid="uid://bdxibd28nv1rr"]
 
 [ext_resource type="Texture2D" uid="uid://dcah5lj2mu1oo" path="res://Sprites/walk.png" id="1_8orde"]
 [ext_resource type="Texture2D" uid="uid://hil2gg8qvhwk" path="res://Sprites/jump.png" id="2_01q66"]
@@ -264,6 +264,50 @@ _data = {
 &"Walk": SubResource("Animation_vh615")
 }
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_01q66"]
+animation = &"Air"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vh615"]
+animation = &"Fall"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2sllq"]
+animation = &"Jump"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_onlhn"]
+animation = &"Land"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6d6hb"]
+animation = &"Walk"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4eauh"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ohiwk"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mubo2"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jb772"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mh1t6"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jnb3x"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_10mbf"]
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_d1eta"]
+states/Air/node = SubResource("AnimationNodeAnimation_01q66")
+states/Air/position = Vector2(556, 0)
+states/Fall/node = SubResource("AnimationNodeAnimation_vh615")
+states/Fall/position = Vector2(650, -12)
+states/Jump/node = SubResource("AnimationNodeAnimation_2sllq")
+states/Jump/position = Vector2(462, 40)
+states/Land/node = SubResource("AnimationNodeAnimation_onlhn")
+states/Land/position = Vector2(754, 2)
+states/Walk/node = SubResource("AnimationNodeAnimation_6d6hb")
+states/Walk/position = Vector2(362, 109)
+transitions = ["Start", "Walk", SubResource("AnimationNodeStateMachineTransition_4eauh"), "Walk", "Jump", SubResource("AnimationNodeStateMachineTransition_ohiwk"), "Jump", "Air", SubResource("AnimationNodeStateMachineTransition_mubo2"), "Air", "Fall", SubResource("AnimationNodeStateMachineTransition_jb772"), "Fall", "Land", SubResource("AnimationNodeStateMachineTransition_mh1t6"), "Land", "End", SubResource("AnimationNodeStateMachineTransition_jnb3x"), "Land", "Walk", SubResource("AnimationNodeStateMachineTransition_10mbf")]
+graph_offset = Vector2(21, -81)
+
 [node name="RigidBody2D" type="RigidBody2D"]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -280,3 +324,7 @@ libraries = {
 }
 
 [node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+tree_root = SubResource("AnimationNodeStateMachine_d1eta")
+anim_player = NodePath("../AnimationPlayer")
