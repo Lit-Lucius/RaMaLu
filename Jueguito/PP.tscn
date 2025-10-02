@@ -1,6 +1,7 @@
-[gd_scene load_steps=24 format=3 uid="uid://bdxibd28nv1rr"]
+[gd_scene load_steps=25 format=3 uid="uid://bdxibd28nv1rr"]
 
 [ext_resource type="Texture2D" uid="uid://dcah5lj2mu1oo" path="res://Sprites/walk.png" id="1_8orde"]
+[ext_resource type="Script" uid="uid://ddcjoaq11nmbg" path="res://Jueguito/pp.gd" id="1_vh615"]
 [ext_resource type="Texture2D" uid="uid://hil2gg8qvhwk" path="res://Sprites/jump.png" id="2_01q66"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_01q66"]
@@ -308,7 +309,8 @@ states/Walk/position = Vector2(362, 109)
 transitions = ["Start", "Walk", SubResource("AnimationNodeStateMachineTransition_4eauh"), "Walk", "Jump", SubResource("AnimationNodeStateMachineTransition_ohiwk"), "Jump", "Air", SubResource("AnimationNodeStateMachineTransition_mubo2"), "Air", "Fall", SubResource("AnimationNodeStateMachineTransition_jb772"), "Fall", "Land", SubResource("AnimationNodeStateMachineTransition_mh1t6"), "Land", "End", SubResource("AnimationNodeStateMachineTransition_jnb3x"), "Land", "Walk", SubResource("AnimationNodeStateMachineTransition_10mbf")]
 graph_offset = Vector2(21, -81)
 
-[node name="RigidBody2D" type="RigidBody2D"]
+[node name="RigidBody2D" type="CharacterBody2D"]
+script = ExtResource("1_vh615")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-1, -1)
@@ -323,8 +325,8 @@ libraries = {
 &"": SubResource("AnimationLibrary_mubo2")
 }
 
-[node name="Camera2D" type="Camera2D" parent="."]
-
 [node name="AnimationTree" type="AnimationTree" parent="."]
 tree_root = SubResource("AnimationNodeStateMachine_d1eta")
 anim_player = NodePath("../AnimationPlayer")
+
+[node name="Camera2D" type="Camera2D" parent="."]
