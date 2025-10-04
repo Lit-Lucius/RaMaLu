@@ -1,8 +1,10 @@
-[gd_scene load_steps=7 format=4 uid="uid://5en8jn4kxyvg"]
+[gd_scene load_steps=10 format=4 uid="uid://5en8jn4kxyvg"]
 
 [ext_resource type="Texture2D" uid="uid://bak8fg5yx4xyt" path="res://Tilesets/Sharing my pixel art (3).png" id="1_t7c8q"]
 [ext_resource type="Texture2D" uid="uid://w1h4m6o7lcxa" path="res://Tilesets/Tileset.png" id="2_sxdp7"]
 [ext_resource type="PackedScene" uid="uid://bdxibd28nv1rr" path="res://Jueguito/PP.tscn" id="3_bxrgg"]
+[ext_resource type="PackedScene" uid="uid://4lximdvvcqnd" path="res://platform.tscn" id="4_sxdp7"]
+[ext_resource type="PackedScene" uid="uid://cwe2fmo73f7un" path="res://pause_menu.tscn" id="5_bxrgg"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1xk04"]
 texture = ExtResource("1_t7c8q")
@@ -61,9 +63,23 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_1xk04")
 sources/1 = SubResource("TileSetAtlasSource_mv532")
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sxdp7"]
+height = 28.0
+
 [node name="Tile map layer" type="TileMapLayer"]
 tile_map_data = PackedByteArray("AAAAAAUAAQAAAAAAAAABAAUAAQABAAAAAAACAAUAAQABAAAAAAADAAUAAQABAAAAAAAEAAUAAQABAAAAAAAFAAUAAQABAAAAAAAGAAUAAQABAAAAAAAHAAUAAQABAAAAAAAIAAUAAQABAAAAAAAJAAUAAQACAAAAAAAAAAYAAQAAAAEAAAAAAAcAAQAAAAEAAAAAAAgAAQAAAAEAAAAAAAkAAQAAAAEAAAABAAYAAQABAAEAAAABAAcAAQABAAEAAAABAAgAAQABAAEAAAABAAkAAQABAAEAAAACAAkAAQABAAEAAAACAAgAAQABAAEAAAACAAcAAQABAAEAAAACAAYAAQABAAEAAAADAAYAAQABAAEAAAADAAcAAQABAAEAAAADAAgAAQABAAEAAAAEAAkAAQABAAEAAAAEAAgAAQABAAEAAAAEAAcAAQABAAEAAAAEAAYAAQABAAEAAAADAAkAAQABAAEAAAAFAAkAAQABAAEAAAAFAAgAAQABAAEAAAAFAAcAAQABAAEAAAAFAAYAAQABAAEAAAAGAAYAAQABAAEAAAAGAAcAAQABAAEAAAAGAAgAAQABAAEAAAAGAAkAAQABAAEAAAAHAAgAAQABAAEAAAAHAAcAAQABAAEAAAAHAAYAAQABAAEAAAAHAAkAAQABAAEAAAAIAAkAAQABAAEAAAAIAAgAAQABAAEAAAAIAAcAAQABAAEAAAAIAAYAAQABAAEAAAAJAAYAAQACAAEAAAAJAAcAAQACAAEAAAAJAAgAAQACAAEAAAAJAAkAAQACAAEAAAAAAAoAAQAAAAIAAAAJAAoAAQACAAIAAAABAAoAAQABAAIAAAACAAoAAQABAAIAAAADAAoAAQABAAIAAAAEAAoAAQABAAIAAAAFAAoAAQABAAIAAAAGAAoAAQABAAIAAAAHAAoAAQABAAIAAAAIAAoAAQABAAIAAAAOAAUAAQAAAAMAAAAPAAUAAQABAAMAAAAQAAUAAQACAAMAAAADAAEAAQAAAAAAAAAEAAEAAQABAAAAAAAFAAEAAQABAAAAAAAGAAEAAQABAAAAAAAHAAEAAQABAAAAAAAIAAEAAQACAAAAAAA=")
 tile_set = SubResource("TileSet_bptlg")
 
 [node name="RigidBody2D" parent="." instance=ExtResource("3_bxrgg")]
 position = Vector2(122, 126)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="RigidBody2D"]
+position = Vector2(-1, -2)
+shape = SubResource("CapsuleShape2D_sxdp7")
+
+[node name="Platform" parent="." instance=ExtResource("4_sxdp7")]
+position = Vector2(433, 63)
+use_mouse_control = false
+
+[node name="PauseMenu" parent="." instance=ExtResource("5_bxrgg")]
+visible = false
