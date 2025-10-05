@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-var velocidad = 50
+var velocidad = 40
 var aceleracion = 50
 var gravedad = 150
 var gravedad_invertida = false
