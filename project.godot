@@ -11,8 +11,8 @@ config_version=5
 [application]
 
 config/name="Knigh shift"
-run/main_scene="uid://dploicyb1ey3p"
-config/features=PackedStringArray("4.4", "Forward Plus")
+run/main_scene="uid://5en8jn4kxyvg"
+config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 
 [input]

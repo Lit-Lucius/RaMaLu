@@ -2,22 +2,24 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bak8fg5yx4xyt"
-path="res://.godot/imported/Sharing my pixel art (3).png-55cc59296a5e444370c0ee5607bd12a4.ctex"
+uid="uid://b1kfostwnu134"
+path="res://.godot/imported/Pincho 1.png-8c36e2bbdbf59eb9b3a65dc9cef5ad0f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Tilesets/Sharing my pixel art (3).png"
-dest_files=["res://.godot/imported/Sharing my pixel art (3).png-55cc59296a5e444370c0ee5607bd12a4.ctex"]
+source_file="res://Tilesets/Recursos/Pincho 1.png"
+dest_files=["res://.godot/imported/Pincho 1.png-8c36e2bbdbf59eb9b3a65dc9cef5ad0f.ctex"]
 
 [params]
 
 compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
@@ -25,6 +27,10 @@ mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
+process/channel_remap/red=0
+process/channel_remap/green=1
+process/channel_remap/blue=2
+process/channel_remap/alpha=3
 process/fix_alpha_border=true
 process/premult_alpha=false
 process/normal_map_invert_y=false
