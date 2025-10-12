@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://w1h4m6o7lcxa"
-path="res://.godot/imported/Tileset.png-a1782e200e3deee31deb9f9f4ad6f4bc.ctex"
+uid="uid://bngok40hq1d0s"
+path="res://.godot/imported/Pinchos 2.png-6dbfce8f099baf0521e833e973b44ab2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Tilesets/Tileset.png"
-dest_files=["res://.godot/imported/Tileset.png-a1782e200e3deee31deb9f9f4ad6f4bc.ctex"]
+source_file="res://Tilesets/Elementos/Pinchos 2.png"
+dest_files=["res://.godot/imported/Pinchos 2.png-6dbfce8f099baf0521e833e973b44ab2.ctex"]
 
 [params]
 

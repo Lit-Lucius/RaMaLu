@@ -163,6 +163,7 @@ zoom = Vector2(2, 2)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="RigidBody2D"]
 sprite_frames = SubResource("SpriteFrames_ivhso")
+<<<<<<< Updated upstream
 animation = &"jump"
 frame_progress = 0.842389
 
@@ -231,3 +232,6 @@ flip_v = true
 position = Vector2(404.61023, 68.34883)
 texture = ExtResource("13_6es4r")
 flip_v = true
+=======
+animation = &"walk"
+>>>>>>> Stashed changes
