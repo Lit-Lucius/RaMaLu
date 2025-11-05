@@ -1,17 +1,17 @@
 [gd_scene load_steps=28 format=4 uid="uid://5en8jn4kxyvg"]
 
-[ext_resource type="Texture2D" uid="uid://w1h4m6o7lcxa" path="res://Tilesets/Tileset.png" id="2_sxdp7"]
+[ext_resource type="Texture2D" uid="uid://cs1qei0bqd7wi" path="res://Tilesets/Tileset.png" id="2_sxdp7"]
 [ext_resource type="PackedScene" uid="uid://bdxibd28nv1rr" path="res://Jueguito/PP.tscn" id="3_bxrgg"]
 [ext_resource type="Texture2D" uid="uid://hil2gg8qvhwk" path="res://Sprites/jump.png" id="4_bxrgg"]
 [ext_resource type="Texture2D" uid="uid://dcah5lj2mu1oo" path="res://Sprites/walk.png" id="5_1xk04"]
-[ext_resource type="PackedScene" path="res://Jueguito/platform.tscn" id="5_mv532"]
-[ext_resource type="PackedScene" path="res://Jueguito/pause_menu.tscn" id="7_c7q3a"]
+[ext_resource type="PackedScene" uid="uid://bc1ultnofghx2" path="res://Jueguito/platform.tscn" id="5_mv532"]
+[ext_resource type="PackedScene" uid="uid://lk21m8drj0me" path="res://Jueguito/pause_menu.tscn" id="7_c7q3a"]
 [ext_resource type="Texture2D" uid="uid://v6ih2og8i0rp" path="res://Tilesets/Fondos/Fondo rojo.png" id="7_jseon"]
 [ext_resource type="Texture2D" uid="uid://bo8g6rajdmx0q" path="res://Tilesets/Fondos/Montañas.png" id="8_pxpvj"]
 [ext_resource type="Texture2D" uid="uid://bpr2mel3agnvt" path="res://Tilesets/Fondos/Luna.png" id="9_7vouf"]
 [ext_resource type="Texture2D" uid="uid://lcqy24y0bwd5" path="res://Tilesets/Fondos/Castillo.png" id="10_6es4r"]
 [ext_resource type="Texture2D" uid="uid://knvrbvjrbqyc" path="res://Tilesets/Fondos/Arbol.png" id="11_4vs1b"]
-[ext_resource type="Texture2D" uid="uid://b1kfostwnu134" path="res://Tilesets/Recursos/Pincho 1.png" id="12_7vouf"]
+[ext_resource type="Texture2D" uid="uid://o4txoijgqdf8" path="res://Tilesets/Recursos/Pincho 1.png" id="12_7vouf"]
 [ext_resource type="Texture2D" uid="uid://ka1u6ef6cnuf" path="res://Tilesets/Recursos/Pinchos 2.png" id="13_6es4r"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mv532"]
@@ -158,12 +158,11 @@ position = Vector2(10, 151)
 platform_wall_layers = 255
 
 [node name="Camera2D2" type="Camera2D" parent="RigidBody2D"]
-position = Vector2(-10, -151.00002)
+position = Vector2(-10, -151)
 zoom = Vector2(2, 2)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="RigidBody2D"]
 sprite_frames = SubResource("SpriteFrames_ivhso")
-<<<<<<< Updated upstream
 animation = &"jump"
 frame_progress = 0.842389
 
@@ -179,7 +178,7 @@ motion_scale = Vector2(0.2, 1)
 
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Fondo rojo"]
 position = Vector2(338, 79)
-scale = Vector2(5.1757813, 5.1875)
+scale = Vector2(5.17578, 5.1875)
 texture = ExtResource("7_jseon")
 
 [node name="Montañas" type="ParallaxLayer" parent="ParallaxBackground"]
@@ -219,19 +218,16 @@ position = Vector2(245, 87)
 texture = ExtResource("11_4vs1b")
 
 [node name="Pincho1" type="Sprite2D" parent="."]
-position = Vector2(364.6167, 67.11675)
+position = Vector2(364.617, 67.1168)
 texture = ExtResource("12_7vouf")
 flip_v = true
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(382.6106, 68.221176)
+position = Vector2(382.611, 68.2212)
 texture = ExtResource("13_6es4r")
 flip_v = true
 
 [node name="Sprite2D2" type="Sprite2D" parent="."]
-position = Vector2(404.61023, 68.34883)
+position = Vector2(404.61, 68.3488)
 texture = ExtResource("13_6es4r")
 flip_v = true
-=======
-animation = &"walk"
->>>>>>> Stashed changes
