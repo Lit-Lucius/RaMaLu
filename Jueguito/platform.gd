@@ -1,57 +1,48 @@
 extends CharacterBody2D
 
-var is_selected := false
-var offset := Vector2.ZERO
-
 @export var speed := 400.0
-@export var acceleration := 8.0     # Qué tan rápido acelera
-@export var use_mouse_control := false
+@export var acceleration := 8.0
 
 @export var limit_left := 0.0
 @export var limit_right := 1024.0
 
-var velocity_x := 0.0   # Velocidad actual en X
+var velocity_x := 0.0
 
-func _input(event):
-	if not use_mouse_control:
+@onready var notifier := $VisibleOnScreenNotifier2D
+
+func _physics_process(delta):
+	if not _is_on_camera():
 		return
 
-	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_LEFT:
-			if event.pressed:
-				if get_global_rect().has_point(event.position):
-					is_selected = true
-					offset = global_position - event.position
-			else:
-				is_selected = false
+	_process_keyboard_move(delta)
 
-func _process(delta):
-	if use_mouse_control:
-		_process_mouse_move()
+	# si pega contra pared, limpiamos velocidad
+	if is_on_wall():
+		velocity_x = 0.0
+
+	velocity = Vector2(velocity_x, 0.0)
+	move_and_slide()
+
+func _process(_delta):
+	if _is_on_camera():
+		modulate = Color.WHITE
 	else:
-		_process_keyboard_move(delta)
+		modulate = Color.RED
 
-# --- Movimiento con mouse ---
-func _process_mouse_move():
-	if is_selected:
-		var new_pos = get_viewport().get_mouse_position() + offset
-		new_pos.x = clamp(new_pos.x, limit_left, limit_right)
-		global_position.x = new_pos.x
+func _is_on_camera() -> bool:
+	return notifier.is_on_screen()
 
 # --- Movimiento con teclado (suave) ---
 func _process_keyboard_move(delta):
 	var input_x = Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
 
-	# Interpolamos suavemente la velocidad hacia el objetivo
 	var target_velocity = input_x * speed
 	velocity_x = lerp(velocity_x, target_velocity, acceleration * delta)
 
-	# Movemos la plataforma según la velocidad interpolada
+	# respetar límites manuales:
 	var new_pos_x = global_position.x + velocity_x * delta
-	global_position.x = clamp(new_pos_x, limit_left, limit_right)
+	if new_pos_x < limit_left or new_pos_x > limit_right:
+		velocity_x = 0.0
 
-# --- Detectar clic sobre el sprite ---
-func get_global_rect() -> Rect2:
-	var sprite := $Sprite2D
-	var tex_size = sprite.texture.get_size() * sprite.scale
-	return Rect2(global_position - tex_size / 2, tex_size)
+	# ---- ESTA LINEA ES LO QUE FALTABA ----
+	global_position.x += velocity_x * delta   # <-- aplicas el movimiento
