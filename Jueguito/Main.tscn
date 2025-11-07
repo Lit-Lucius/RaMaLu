@@ -11,8 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://bpr2mel3agnvt" path="res://Tilesets/Fondos/Luna.png" id="9_7vouf"]
 [ext_resource type="Texture2D" uid="uid://lcqy24y0bwd5" path="res://Tilesets/Fondos/Castillo.png" id="10_6es4r"]
 [ext_resource type="Texture2D" uid="uid://knvrbvjrbqyc" path="res://Tilesets/Fondos/Arbol.png" id="11_4vs1b"]
-[ext_resource type="Texture2D" uid="uid://o4txoijgqdf8" path="res://Tilesets/Recursos/Pincho 1.png" id="12_7vouf"]
 [ext_resource type="Texture2D" uid="uid://ka1u6ef6cnuf" path="res://Tilesets/Recursos/Pinchos 2.png" id="13_6es4r"]
+[ext_resource type="PackedScene" uid="uid://bcfankmqxlf6g" path="res://spikes.tscn" id="13_7vouf"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mv532"]
 texture = ExtResource("2_sxdp7")
@@ -178,8 +178,8 @@ position = Vector2(667.979, 176.204)
 motion_scale = Vector2(0.2, 1)
 
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Fondo rojo"]
-position = Vector2(753, 130)
-scale = Vector2(9.38476, 5.01042)
+position = Vector2(1048, 88)
+scale = Vector2(11.9736, 5.01042)
 texture = ExtResource("7_jseon")
 
 [node name="Sprite2D4" type="Sprite2D" parent="ParallaxBackground/Fondo rojo/Sprite2D"]
@@ -188,6 +188,10 @@ texture = ExtResource("8_pxpvj")
 
 [node name="Sprite2D5" type="Sprite2D" parent="ParallaxBackground/Fondo rojo/Sprite2D"]
 position = Vector2(897, 88)
+texture = ExtResource("8_pxpvj")
+
+[node name="Sprite2D6" type="Sprite2D" parent="ParallaxBackground/Fondo rojo/Sprite2D"]
+position = Vector2(895, 87)
 texture = ExtResource("8_pxpvj")
 
 [node name="Montañas" type="ParallaxLayer" parent="ParallaxBackground"]
@@ -209,6 +213,22 @@ texture = ExtResource("8_pxpvj")
 position = Vector2(895, 87)
 texture = ExtResource("8_pxpvj")
 
+[node name="Sprite2D5" type="Sprite2D" parent="ParallaxBackground/Montañas"]
+position = Vector2(1152, 88)
+texture = ExtResource("8_pxpvj")
+
+[node name="Sprite2D6" type="Sprite2D" parent="ParallaxBackground/Montañas"]
+position = Vector2(1408, 88)
+texture = ExtResource("8_pxpvj")
+
+[node name="Sprite2D7" type="Sprite2D" parent="ParallaxBackground/Montañas"]
+position = Vector2(1664, 88)
+texture = ExtResource("8_pxpvj")
+
+[node name="Sprite2D8" type="Sprite2D" parent="ParallaxBackground/Montañas"]
+position = Vector2(1920, 88)
+texture = ExtResource("8_pxpvj")
+
 [node name="Escenario unico" type="ParallaxLayer" parent="ParallaxBackground"]
 position = Vector2(8, 7)
 
@@ -226,11 +246,6 @@ texture = ExtResource("10_6es4r")
 position = Vector2(245, 87)
 texture = ExtResource("11_4vs1b")
 
-[node name="Pincho1" type="Sprite2D" parent="."]
-position = Vector2(364.617, 67.1168)
-texture = ExtResource("12_7vouf")
-flip_v = true
-
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(382.611, 68.2212)
 texture = ExtResource("13_6es4r")
@@ -242,4 +257,8 @@ texture = ExtResource("13_6es4r")
 flip_v = true
 
 [node name="Platform2" parent="." instance=ExtResource("5_mv532")]
-position = Vector2(1396.02, 173.103)
+position = Vector2(1391, 176.074)
+limit_left = 1185.0
+limit_right = 1570.0
+
+[node name="Node2D" parent="." instance=ExtResource("13_7vouf")]

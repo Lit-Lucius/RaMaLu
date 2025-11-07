@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://bcfankmqxlf6g"]
+
+[ext_resource type="Script" uid="uid://dhxfkdchag2gx" path="res://spikes.gd" id="1_nrdsm"]
+[ext_resource type="Texture2D" uid="uid://o4txoijgqdf8" path="res://Tilesets/Recursos/Pincho 1.png" id="2_8fhau"]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_nrdsm")
+
+[node name="Pincho1" type="Sprite2D" parent="."]
+position = Vector2(364.617, 67.1168)
+texture = ExtResource("2_8fhau")
+flip_v = true
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
