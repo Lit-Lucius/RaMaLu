@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=4 uid="uid://5en8jn4kxyvg"]
+[gd_scene load_steps=29 format=4 uid="uid://5en8jn4kxyvg"]
 
 [ext_resource type="Texture2D" uid="uid://cs1qei0bqd7wi" path="res://Tilesets/Tileset.png" id="2_sxdp7"]
 [ext_resource type="PackedScene" uid="uid://bdxibd28nv1rr" path="res://Jueguito/PP.tscn" id="3_bxrgg"]
@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://knvrbvjrbqyc" path="res://Tilesets/Fondos/Arbol.png" id="11_4vs1b"]
 [ext_resource type="Texture2D" uid="uid://o4txoijgqdf8" path="res://Tilesets/Recursos/Pincho 1.png" id="12_7vouf"]
 [ext_resource type="Texture2D" uid="uid://ka1u6ef6cnuf" path="res://Tilesets/Recursos/Pinchos 2.png" id="13_6es4r"]
+[ext_resource type="PackedScene" uid="uid://c5veo2vjh70ol" path="res://tutorial_layer.tscn" id="14_6es4r"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mv532"]
 texture = ExtResource("2_sxdp7")
@@ -231,3 +232,5 @@ flip_v = true
 position = Vector2(404.61, 68.3488)
 texture = ExtResource("13_6es4r")
 flip_v = true
+
+[node name="TutorialLayer" parent="." instance=ExtResource("14_6es4r")]
