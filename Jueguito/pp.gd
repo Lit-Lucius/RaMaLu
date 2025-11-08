@@ -32,4 +32,5 @@ func _physics_process(delta: float) -> void:
 	# --- Asegurar que siempre esté animado caminando ---
 	if not sprite.is_playing():
 		sprite.play("walk")
-	
+	if Input.is_action_just_pressed("ui_down"):
+		SpikeManager.trigger = true
