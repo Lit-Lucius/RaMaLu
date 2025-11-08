@@ -2,6 +2,7 @@ extends CanvasLayer
 
 @export var fade_duration := 2  # segundos para desvanecer
 var fading := false
+var game_started := false
 
 func _ready():
 	# Pausar todo el juego al iniciar
@@ -26,9 +27,10 @@ func _process(delta):
 		return
 
 	# Espera a que el jugador presione cualquier tecla
-	if Input.is_anything_pressed():
+	if Input.is_anything_pressed() and not game_started:
 		start_game()
 
 func start_game():
+	game_started = true
 	fading = true
 	get_tree().paused = false  # Reanuda el juego
