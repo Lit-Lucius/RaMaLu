@@ -14,13 +14,6 @@ corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wp3el"]
-bg_color = Color(0.6, 0, 0, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4j5i6"]
 bg_color = Color(0.2, 0, 0, 1)
 corner_radius_top_left = 12
@@ -28,7 +21,7 @@ corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_isdfh"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wp3el"]
 bg_color = Color(0.6, 0, 0, 1)
 corner_radius_top_left = 12
 corner_radius_top_right = 12
@@ -37,6 +30,13 @@ corner_radius_bottom_left = 12
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_17l84"]
 bg_color = Color(0.2, 0, 0, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_isdfh"]
+bg_color = Color(0.6, 0, 0, 1)
 corner_radius_top_left = 12
 corner_radius_top_right = 12
 corner_radius_bottom_right = 12
@@ -53,6 +53,7 @@ corner_radius_bottom_left = 12
 script = ExtResource("1_prwox")
 
 [node name="PanelContainer" type="PanelContainer" parent="."]
+process_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -69,6 +70,7 @@ size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_prwox")
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
+process_mode = 3
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
@@ -88,25 +90,32 @@ text = "GAME  OVER"
 horizontal_alignment = 1
 
 [node name="RetryButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer"]
+process_mode = 3
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("1_14ib6")
 theme_override_font_sizes/font_size = 72
-theme_override_styles/hover = SubResource("StyleBoxFlat_wp3el")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_4j5i6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_wp3el")
 text = "Retry"
 
 [node name="MainMenuButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer"]
+process_mode = 3
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_14ib6")
 theme_override_font_sizes/font_size = 72
-theme_override_styles/hover = SubResource("StyleBoxFlat_isdfh")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_17l84")
+theme_override_styles/hover = SubResource("StyleBoxFlat_isdfh")
 text = "Main Menu"
 
 [node name="QuitButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer"]
+process_mode = 3
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_14ib6")
 theme_override_font_sizes/font_size = 72
 theme_override_styles/hover = SubResource("StyleBoxFlat_a3fl3")
 text = "Quit"
+
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/RetryButton" to="." method="_on_retry_button_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

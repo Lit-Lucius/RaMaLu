@@ -5,8 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://hil2gg8qvhwk" path="res://Sprites/jump.png" id="2_01q66"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_01q66"]
-radius = 8.0
-height = 26.0
+radius = 9.0
+height = 22.0
 
 [sub_resource type="Animation" id="Animation_6d6hb"]
 resource_name = "Air"
