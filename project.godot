@@ -15,6 +15,10 @@ run/main_scene="uid://5en8jn4kxyvg"
 config/features=PackedStringArray("4.4", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+SpikeManager="*res://SpikeManager.gd"
+
 [input]
 
 "Cambiar gravedad"={
