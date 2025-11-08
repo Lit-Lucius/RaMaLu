@@ -1,6 +1,6 @@
 [gd_scene load_steps=37 format=4 uid="uid://5en8jn4kxyvg"]
 
-[ext_resource type="Script" path="res://Jueguito/main.gd" id="2_4vs1b"]
+[ext_resource type="Script" uid="uid://bsjl2dac47pvt" path="res://Jueguito/main.gd" id="2_4vs1b"]
 [ext_resource type="Texture2D" uid="uid://cs1qei0bqd7wi" path="res://Tilesets/Tileset.png" id="2_sxdp7"]
 [ext_resource type="PackedScene" uid="uid://bdxibd28nv1rr" path="res://Jueguito/PP.tscn" id="3_bxrgg"]
 [ext_resource type="Texture2D" uid="uid://hil2gg8qvhwk" path="res://Sprites/jump.png" id="4_bxrgg"]
@@ -12,9 +12,9 @@
 [ext_resource type="Texture2D" uid="uid://bpr2mel3agnvt" path="res://Tilesets/Fondos/Luna.png" id="9_7vouf"]
 [ext_resource type="Texture2D" uid="uid://lcqy24y0bwd5" path="res://Tilesets/Fondos/Castillo.png" id="10_6es4r"]
 [ext_resource type="Texture2D" uid="uid://knvrbvjrbqyc" path="res://Tilesets/Fondos/Arbol.png" id="11_4vs1b"]
-[ext_resource type="PackedScene" uid="uid://bcfankmqxlf6g" path="res://spikes.tscn" id="13_7vouf"]
+[ext_resource type="PackedScene" path="res://spikes.tscn" id="13_7vouf"]
 [ext_resource type="PackedScene" uid="uid://c5veo2vjh70ol" path="res://tutorial_layer.tscn" id="14_6es4r"]
-[ext_resource type="PackedScene" uid="uid://cudivo7is4xpu" path="res://Enemigo.tscn" id="15_4vs1b"]
+[ext_resource type="PackedScene" path="res://Enemigo.tscn" id="15_4vs1b"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mv532"]
 resource_name = "Terreno"
@@ -333,10 +333,10 @@ shape = SubResource("RectangleShape2D_gs4ih")
 script = SubResource("GDScript_6es4r")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-position = Vector2(323.9753, 349.8857)
+position = Vector2(323.975, 349.886)
 shape = SubResource("WorldBoundaryShape2D_4vs1b")
 
 [node name="Enemigo" parent="." instance=ExtResource("15_4vs1b")]
-position = Vector2(861.13257, 151.99913)
+position = Vector2(861.133, 151.999)
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
