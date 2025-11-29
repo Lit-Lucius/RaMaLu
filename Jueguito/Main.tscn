@@ -14,12 +14,8 @@
 [ext_resource type="Texture2D" uid="uid://knvrbvjrbqyc" path="res://Tilesets/Fondos/Arbol.png" id="11_4vs1b"]
 [ext_resource type="PackedScene" path="res://spikes.tscn" id="13_7vouf"]
 [ext_resource type="PackedScene" uid="uid://c5veo2vjh70ol" path="res://tutorial_layer.tscn" id="14_6es4r"]
-
 [ext_resource type="PackedScene" path="res://Enemigo.tscn" id="15_4vs1b"]
-
-[ext_resource type="PackedScene" uid="uid://cudivo7is4xpu" path="res://Enemigo.tscn" id="15_4vs1b"]
-[ext_resource type="Script" uid="uid://bp4mm2xw1ihk2" path="res://Jueguito/vacio_arriba.gd" id="16_owkiy"]
-
+[ext_resource type="Script" path="res://Jueguito/vacio_arriba.gd" id="16_owkiy"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mv532"]
 resource_name = "Terreno"
@@ -183,8 +179,8 @@ func _on_body_entered(body):
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_4vs1b"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_owkiy"]
-normal = Vector2(-0.0058023273, 0.9999832)
-distance = -30.394985
+normal = Vector2(-0.00580233, 0.999983)
+distance = -30.395
 
 [node name="Tile map layer" type="TileMapLayer"]
 rotation = -0.00580236
@@ -214,11 +210,11 @@ position = Vector2(667.979, 176.204)
 [node name="ParallaxBackground" type="ParallaxBackground" parent="."]
 
 [node name="Fondo rojo" type="ParallaxLayer" parent="ParallaxBackground"]
-motion_scale = Vector2(0.2, 1)
+motion_scale = Vector2(0.2, 0.2)
 
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Fondo rojo"]
-position = Vector2(1016, 179)
-scale = Vector2(11.9736, 5.01042)
+position = Vector2(821, 188)
+scale = Vector2(9.86719, 8.97222)
 texture = ExtResource("7_jseon")
 
 [node name="Sprite2D4" type="Sprite2D" parent="ParallaxBackground/Fondo rojo/Sprite2D"]
@@ -341,13 +337,12 @@ shape = SubResource("RectangleShape2D_gs4ih")
 [node name="Vacio Abajo" type="Area2D" parent="."]
 script = SubResource("GDScript_6es4r")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-position = Vector2(323.975, 349.886)
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Vacio Abajo"]
-position = Vector2(323.9753, 349.8857)
-
+position = Vector2(323.975, 349.886)
 shape = SubResource("WorldBoundaryShape2D_4vs1b")
+
+[node name="Area2D#CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(323.975, 349.886)
 
 [node name="Enemigo" parent="." instance=ExtResource("15_4vs1b")]
 position = Vector2(861.133, 151.999)

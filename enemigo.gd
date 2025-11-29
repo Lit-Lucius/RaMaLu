@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var velocidad: float = 50.0
+@export var velocidad: float = 35.0
 var direccion: int = 1  # 1 = derecha, -1 = izquierda
 var puede_girar: bool = true  # Para evitar giros infinitos
 var tiempo_retraso_giro: float = 0.2  # segundos
