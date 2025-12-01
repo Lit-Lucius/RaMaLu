@@ -53,6 +53,8 @@ script = ExtResource("1_p2sjk")
 position = Vector2(1, -1)
 sprite_frames = SubResource("SpriteFrames_naye4")
 animation = &"walk"
+frame = 2
+frame_progress = 0.84455115
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -1)

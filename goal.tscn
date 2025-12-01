@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://0vxiwrg235uy"]
+
+[ext_resource type="Script" uid="uid://bk8ku7xir15gv" path="res://goal.gd" id="1_0qle8"]
+[ext_resource type="Texture2D" uid="uid://v5ahrdjov5mt" path="res://Sprites/Goal/TX Village Props.png" id="1_6k3qi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0qle8"]
+size = Vector2(32, 72)
+
+[node name="Goal" type="Area2D"]
+script = ExtResource("1_0qle8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(3, 1)
+shape = SubResource("RectangleShape2D_0qle8")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(-1, 1)
+texture = ExtResource("1_6k3qi")
+region_enabled = true
+region_rect = Rect2(704, 112, 40, 80)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

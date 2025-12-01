@@ -9,7 +9,7 @@ func _ready() -> void:
 
 func _on_start_pressed():
 	get_tree().paused = false
-	get_tree().change_scene_to_file("res://Jueguito/Main.tscn")
+	LevelManager.go_next_level()
 	
 func _on_quit_pressed():
 	get_tree().quit()	
