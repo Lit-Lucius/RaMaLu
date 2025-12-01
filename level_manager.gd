@@ -3,7 +3,7 @@ extends Node2D
 @export var main_menu: PackedScene
 @export var levels: Array[PackedScene]
 
-var current_level = -1
+var current_level = 0
 
 func go_next_level():
 	current_level += 1
