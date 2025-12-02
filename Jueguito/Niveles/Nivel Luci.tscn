@@ -1,7 +1,7 @@
 [gd_scene load_steps=25 format=4 uid="uid://ddcrk4wdn4rc4"]
 
 [ext_resource type="Texture2D" uid="uid://cs1qei0bqd7wi" path="res://Tilesets/Tileset.png" id="1_3tr1p"]
-[ext_resource type="Script" path="res://Jueguito/main.gd" id="2_2k5r6"]
+[ext_resource type="Script" uid="uid://bsjl2dac47pvt" path="res://Jueguito/main.gd" id="2_2k5r6"]
 [ext_resource type="PackedScene" uid="uid://bdxibd28nv1rr" path="res://Jueguito/PP.tscn" id="3_ojtl8"]
 [ext_resource type="Texture2D" uid="uid://hil2gg8qvhwk" path="res://Sprites/jump.png" id="4_fha7e"]
 [ext_resource type="Texture2D" uid="uid://dcah5lj2mu1oo" path="res://Sprites/walk.png" id="5_5l1kp"]
@@ -243,11 +243,6 @@ script = ExtResource("2_2k5r6")
 position = Vector2(10, 151)
 platform_wall_layers = 255
 
-[node name="Camera2D2" type="Camera2D" parent="Player"]
-position = Vector2(-10, -151)
-zoom = Vector2(2, 2)
-process_callback = 0
-
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
 sprite_frames = SubResource("SpriteFrames_ivhso")
 animation = &"jump"
@@ -301,6 +296,6 @@ texture = ExtResource("10_irt8m")
 
 [node name="Sprite2D5" type="Sprite2D" parent="."]
 show_behind_parent = true
-position = Vector2(201.55446, 678.42377)
+position = Vector2(268.00342, 689.56665)
 scale = Vector2(1.2589029, 1)
 texture = ExtResource("10_irt8m")

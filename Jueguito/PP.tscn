@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://bdxibd28nv1rr"]
+[gd_scene load_steps=31 format=3 uid="uid://bdxibd28nv1rr"]
 
 [ext_resource type="Texture2D" uid="uid://dcah5lj2mu1oo" path="res://Sprites/walk.png" id="1_8orde"]
 [ext_resource type="Script" uid="uid://ddcjoaq11nmbg" path="res://Jueguito/pp.gd" id="1_vh615"]
@@ -7,6 +7,42 @@
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_01q66"]
 radius = 9.0
 height = 22.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vh615"]
+atlas = ExtResource("1_8orde")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2sllq"]
+atlas = ExtResource("1_8orde")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_onlhn"]
+atlas = ExtResource("1_8orde")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6d6hb"]
+atlas = ExtResource("1_8orde")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4eauh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vh615")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2sllq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_onlhn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6d6hb")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="Animation" id="Animation_6d6hb"]
 resource_name = "Air"
@@ -319,10 +355,8 @@ script = ExtResource("1_vh615")
 position = Vector2(-1, -1)
 shape = SubResource("CapsuleShape2D_01q66")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-visible = false
-texture = ExtResource("1_8orde")
-hframes = 7
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_4eauh")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
