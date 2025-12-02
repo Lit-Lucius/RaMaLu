@@ -1,15 +1,16 @@
-[gd_scene load_steps=18 format=4 uid="uid://dvdoi3jlesxbj"]
+[gd_scene load_steps=14 format=4 uid="uid://dpuvpfl1slj87"]
 
 [ext_resource type="Texture2D" uid="uid://cs1qei0bqd7wi" path="res://Tilesets/Tileset.png" id="1_doa8y"]
-[ext_resource type="Script" uid="uid://84os0kelleto" path="res://MairaLevel.gd" id="2_doa8y"]
+[ext_resource type="Script" path="res://MairaLevel.gd" id="2_doa8y"]
 [ext_resource type="PackedScene" uid="uid://bdxibd28nv1rr" path="res://Jueguito/PP.tscn" id="3_rx4co"]
 [ext_resource type="PackedScene" uid="uid://lk21m8drj0me" path="res://Jueguito/pause_menu.tscn" id="6_7hre0"]
 [ext_resource type="PackedScene" uid="uid://0vxiwrg235uy" path="res://goal.tscn" id="7_drh4i"]
 [ext_resource type="PackedScene" uid="uid://cudivo7is4xpu" path="res://Enemigo.tscn" id="8_fbc2n"]
 [ext_resource type="Texture2D" uid="uid://bd6purqcpoug6" path="res://Tilesets/Fondos/dark-rock-city-pixel-art-sa4ryxzgsbpv76hd.jpg" id="9_w1pix"]
 [ext_resource type="Texture2D" uid="uid://cohjv0ey3x7l5" path="res://Tilesets/Fondos/black-screen-background-4k.png" id="10_jmksd"]
-[ext_resource type="PackedScene" uid="uid://d10qluyo8yaoh" path="res://Jueguito/platform2.tscn" id="11_t7t2m"]
-[ext_resource type="PackedScene" uid="uid://bcfankmqxlf6g" path="res://spikes.tscn" id="12_rx4co"]
+[ext_resource type="PackedScene" uid="uid://dul3sw0yfwhha" path="res://FalseGoal.tscn" id="11_rx4co"]
+[ext_resource type="PackedScene" uid="uid://vuj8om37s4wc" path="res://Jueguito/platform2.tscn" id="11_t7t2m"]
+[ext_resource type="PackedScene" uid="uid://hcs73hhq0d6g" path="res://spikes.tscn" id="12_rx4co"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mv532"]
 resource_name = "Terreno"
@@ -143,21 +144,6 @@ terrain_set_0/terrain_0/name = "Pasto"
 terrain_set_0/terrain_0/color = Color(0.71257126, 0, 0.32179344, 1)
 sources/1 = SubResource("TileSetAtlasSource_mv532")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_qan3v"]
-size = Vector2(149.376, 20)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_k7cbi"]
-size = Vector2(129.376, 20)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_7hre0"]
-size = Vector2(159.376, 20)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_drh4i"]
-size = Vector2(119.376, 20)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fbc2n"]
-size = Vector2(139.376, 20)
-
 [node name="Tile map layer" type="TileMapLayer"]
 tile_map_data = PackedByteArray("AAAAAAUAAQABAAMAAAABAAUAAQABAAMAAAACAAUAAQABAAMAAAADAAUAAQABAAMAAAAEAAUAAQABAAMAAAAFAAUAAQABAAMAAAAGAAUAAQABAAMAAAAHAAUAAQABAAMAAAAIAAUAAQABAAMAAAD9/wUAAQABAAMAAAD+/wUAAQABAAMAAAACAAIAAQAAAAMAAAADAAIAAQABAAMAAAAEAAIAAQACAAMAAAAJAAIAAQAAAAMAAAAKAAIAAQABAAMAAAALAAIAAQACAAMAAAAPAAIAAQAAAAMAAAAQAAIAAQABAAMAAAARAAIAAQACAAMAAAASAAIAAQAAAAMAAAATAAIAAQABAAMAAAAUAAIAAQACAAMAAAAMAAUAAQAAAAAAAAANAAUAAQABAAAAAAAOAAUAAQACAAAAAAAVAAIAAQAAAAAAAAAWAAIAAQABAAAAAAAXAAIAAQACAAAAAAAfAAYAAQAAAAAAAAAgAAYAAQABAAAAAAAhAAYAAQACAAAAAAAiAAYAAQAAAAAAAAAjAAYAAQABAAAAAAAkAAYAAQACAAAAAAAlAAMAAQADAAAAAAAlAAQAAQADAAEAAAAlAAUAAQADAAIAAAAlAAAAAQADAAAAAAAlAAEAAQADAAEAAAAlAAIAAQADAAIAAAAlAP3/AQADAAAAAAAlAP7/AQADAAEAAAAlAP//AQADAAIAAAAiAP3/AQAAAAAAAAAjAP3/AQABAAAAAAAkAP3/AQACAAAAAAAfAP3/AQAAAAAAAAAgAP3/AQABAAAAAAAhAP3/AQACAAAAAAAdAAEAAQAAAAAAAAAeAAEAAQABAAAAAAAfAAEAAQACAAAAAAAaAAEAAQAAAAAAAAAbAAEAAQABAAAAAAAcAAEAAQACAAAAAAD//wUAAQAAAAAAAAAXAP3/AQAAAAAAAAAYAP3/AQAAAAAAAAAZAP3/AQABAAAAAAAaAP3/AQACAAAAAAAPAP3/AQAAAAAAAAAQAP3/AQABAAAAAAARAP3/AQACAAAAAAAMAP3/AQAAAAAAAAANAP3/AQABAAAAAAAOAP3/AQACAAAAAAAJAP3/AQAAAAAAAAAKAP3/AQABAAAAAAALAP3/AQACAAAAAAD9/wAAAQADAAAAAAD9/wEAAQADAAEAAAD9/wIAAQADAAIAAAD9//3/AQADAAAAAAD9//7/AQADAAEAAAD9////AQADAAIAAAD9//r/AQADAAAAAAD9//v/AQADAAEAAAD9//z/AQADAAIAAAAFAAEAAQAAAAAAAAAGAAEAAQABAAAAAAAHAAEAAQACAAAAAAA=")
 tile_set = SubResource("TileSet_bptlg")
@@ -221,52 +207,34 @@ rotation = 3.1415927
 position = Vector2(30.000843, 0.057926267)
 rotation = -0.00580236
 
-[node name="ProximityArea" type="Area2D" parent="SpikesGroup/Node2D3"]
+[node name="ProximityArea2" type="Area2D" parent="SpikesGroup/Node2D3"]
 position = Vector2(-10, -0.093)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SpikesGroup/Node2D3/ProximityArea"]
-position = Vector2(427.56308, 76.45915)
-shape = SubResource("RectangleShape2D_qan3v")
 
 [node name="Node2D" parent="SpikesGroup" instance=ExtResource("12_rx4co")]
 position = Vector2(10.000099, -0.012024049)
 rotation = -0.00580236
 
-[node name="ProximityArea" type="Area2D" parent="SpikesGroup/Node2D"]
+[node name="ProximityArea2" type="Area2D" parent="SpikesGroup/Node2D"]
 position = Vector2(10, 0.093)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SpikesGroup/Node2D/ProximityArea"]
-position = Vector2(435.5746, 74.5056)
-shape = SubResource("RectangleShape2D_k7cbi")
 
 [node name="Node2D4" parent="SpikesGroup" instance=ExtResource("12_rx4co")]
 position = Vector2(39.9996, -0.18609385)
 rotation = -0.005802361
 
-[node name="ProximityArea" type="Area2D" parent="SpikesGroup/Node2D4"]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SpikesGroup/Node2D4/ProximityArea"]
-position = Vector2(399.56897, 75.50574)
-shape = SubResource("RectangleShape2D_7hre0")
+[node name="ProximityArea2" type="Area2D" parent="SpikesGroup/Node2D4"]
 
 [node name="Node2D2" parent="SpikesGroup" instance=ExtResource("12_rx4co")]
 rotation = -0.005802361
 
-[node name="ProximityArea" type="Area2D" parent="SpikesGroup/Node2D2"]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SpikesGroup/Node2D2/ProximityArea"]
-position = Vector2(463.56287, 76.69096)
-shape = SubResource("RectangleShape2D_drh4i")
+[node name="ProximityArea2" type="Area2D" parent="SpikesGroup/Node2D2"]
 
 [node name="Node2D5" parent="SpikesGroup" instance=ExtResource("12_rx4co")]
 position = Vector2(20.000473, 0.022951111)
 rotation = -0.005802361
 
-[node name="ProximityArea" type="Area2D" parent="SpikesGroup/Node2D5"]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SpikesGroup/Node2D5/ProximityArea"]
-position = Vector2(411.57495, 74.36635)
-shape = SubResource("RectangleShape2D_fbc2n")
+[node name="ProximityArea2" type="Area2D" parent="SpikesGroup/Node2D5"]
 
 [node name="PP" parent="." instance=ExtResource("3_rx4co")]
 position = Vector2(0, 152)
+
+[node name="FalseGoal" parent="." instance=ExtResource("11_rx4co")]

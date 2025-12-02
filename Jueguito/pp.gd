@@ -1,9 +1,9 @@
 class_name Player
 extends CharacterBody2D
 
-var velocidad := 40
+var velocidad := 60
 var aceleracion := 50
-var gravedad := 150
+var gravedad := 40
 var gravedad_invertida := false
 
 var direccion := 1        # 1 = derecha, -1 = izquierda

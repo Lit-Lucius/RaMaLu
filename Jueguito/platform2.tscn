@@ -1,10 +1,10 @@
-[gd_scene load_steps=4 format=3 uid="uid://d10qluyo8yaoh"]
+[gd_scene load_steps=4 format=3 uid="uid://vuj8om37s4wc"]
 
 [ext_resource type="Script" uid="uid://bctvbm60vqjfs" path="res://Jueguito/platform.gd" id="1_sorv2"]
 [ext_resource type="Texture2D" uid="uid://cs1qei0bqd7wi" path="res://Tilesets/Tileset.png" id="2_fam31"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_87k24"]
-size = Vector2(64, 34)
+size = Vector2(63, 34)
 
 [node name="Platform" type="CharacterBody2D"]
 position = Vector2(15, 0)
@@ -18,7 +18,7 @@ vframes = 6
 frame = 9
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(-21, 0)
+position = Vector2(-18.5, 0)
 shape = SubResource("RectangleShape2D_87k24")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]

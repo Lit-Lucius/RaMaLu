@@ -1,41 +1,91 @@
-
 extends CharacterBody2D
 
 @export var velocidad: float = 35.0
-var direccion: int = 1  # 1 = derecha, -1 = izquierda
-var puede_girar: bool = true  # Para evitar giros infinitos
-var tiempo_retraso_giro: float = 0.2  # segundos
+var direccion: int = 1
 
-@onready var raycast_piso: RayCast2D = $RayCast_Piso
-@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
-@onready var hurt_box: Area2D = $HurtBox
+@export var gravedad: float = 500.0
+@export var vel_caida_max: float = 1200.0
+
+@onready var raycast_piso = $RayCast_Piso
+@onready var raycast_pared = $RayCast_Pared
+@onready var sprite = $AnimatedSprite2D
+@onready var hurt_box = $HurtBox
 
 func _ready() -> void:
-	if not hurt_box.is_connected("body_entered", Callable(self, "_on_HurtBox_body_entered")):
-		hurt_box.connect("body_entered", Callable(self, "_on_HurtBox_body_entered"))
+	# asegurar que el hurt_box esté en modo de monitoreo
+	if hurt_box:
+		hurt_box.monitoring = true
+		hurt_box.monitorable = true
+		# reconectar señal (evita que Godot desconecte al editar)
+		if not hurt_box.is_connected("body_entered", Callable(self, "_on_HurtBox_body_entered")):
+			hurt_box.connect("body_entered", Callable(self, "_on_HurtBox_body_entered"))
+		print("[Enemy] HurtBox listo. monitoring:", hurt_box.monitoring, "monitorable:", hurt_box.monitorable)
+	else:
+		printerr("[Enemy] NO se encontró HurtBox!")
 
 func _physics_process(delta: float) -> void:
+	# Gravedad
+	velocity.y += gravedad * delta
+	velocity.y = clamp(velocity.y, -vel_caida_max, vel_caida_max)
+
+	# Movimiento horizontal
 	velocity.x = direccion * velocidad
+
 	move_and_slide()
 
-	# --- Detectar borde o pared ---
-	if puede_girar and (not raycast_piso.is_colliding() or is_on_wall()):
+	# --- GIRO POR PARED ---
+	if raycast_pared and raycast_pared.is_colliding():
 		_girar()
 
-	# --- Animación ---
+	# --- GIRO POR FALTA DE PISO ---
+	if raycast_piso and not raycast_piso.is_colliding():
+		_girar()
+
+	# Animación
 	if not sprite.is_playing():
 		sprite.play("walk")
 
-# --- Gira de dirección y espera un poco antes de permitir otro giro ---
+	# --- FALLBACK: revisar bodies superpuestos en hurt_box (por si la señal no llega) ---
+	if hurt_box:
+		var overlapped :Array = hurt_box.get_overlapping_bodies()
+		if overlapped.size() > 0:
+			# debug: listar lo que está tocando el hurtbox
+			for b in overlapped:
+				# imprime tipo y nombre; ayuda a saber si es CollisionShape2D, Area2D, Player, etc.
+				print("[Enemy][HurtBox] overlapping:", typeof(b), b, " name:", b.name)
+				# intenta aplicar daño subiendo la jerarquía
+				_try_apply_damage_to_node(b)
+
+
 func _girar() -> void:
-	puede_girar = false
 	direccion *= -1
 	sprite.flip_h = not sprite.flip_h
-	await get_tree().create_timer(tiempo_retraso_giro).timeout
-	puede_girar = true
 
-# --- Daño al jugador ---
+	# Cambiar lado de raycasts si existen
+	if raycast_pared:
+		raycast_pared.position.x *= -1
+	if raycast_piso:
+		raycast_piso.position.x *= -1
+
+
+# ----------------------------
+#   DETECCIÓN DE DAÑO (SEÑAL)
+# ----------------------------
 func _on_HurtBox_body_entered(body: Node) -> void:
-	print("El HurtBox detectó:", body.name)
-	if body is CharacterBody2D and body.has_method("tomar_daño"):  
-		body.tomar_daño()
+	print("[Enemy] Señal: HurtBox body_entered ->", body, " name:", body.name)
+	_try_apply_damage_to_node(body)
+
+
+# Utilidad robusta: sube por la jerarquía hasta encontrar tomar_daño()
+func _try_apply_damage_to_node(node: Node) -> void:
+	var objetivo := node
+	# Subir hasta encontrar un nodo con tomar_daño(), o null
+	while objetivo != null and not objetivo.has_method("tomar_daño"):
+		objetivo = objetivo.get_parent()
+	# Debug
+	if objetivo == null:
+		print("[Enemy] _try_apply_damage: no se encontró nodo con 'tomar_daño' subiendo jerarquía.")
+		return
+	print("[Enemy] _try_apply_damage: aplicando daño a:", objetivo.name)
+	# Llamar al método
+	objetivo.tomar_daño()

@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://do8rcwc6janp6"]
+[gd_scene load_steps=9 format=3 uid="uid://c7cd0hwe61gry"]
 
 [ext_resource type="FontFile" uid="uid://bva03fmegoqd" path="res://Font/stranger_back_in_the_night/Stranger back in the Night.ttf" id="1_14ib6"]
 [ext_resource type="Script" uid="uid://bjc4fc3tujtxi" path="res://game_over_menu.gd" id="1_prwox"]
@@ -14,13 +14,6 @@ corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wp3el"]
-bg_color = Color(0.6, 0, 0, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4j5i6"]
 bg_color = Color(0.2, 0, 0, 1)
 corner_radius_top_left = 12
@@ -28,7 +21,7 @@ corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_isdfh"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wp3el"]
 bg_color = Color(0.6, 0, 0, 1)
 corner_radius_top_left = 12
 corner_radius_top_right = 12
@@ -42,6 +35,13 @@ corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_isdfh"]
+bg_color = Color(0.6, 0, 0, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a3fl3"]
 bg_color = Color(0.6, 0, 0, 1)
 corner_radius_top_left = 12
@@ -49,7 +49,7 @@ corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
-[node name="GameOverLayer" type="CanvasLayer"]
+[node name="GameOverMenu" type="CanvasLayer"]
 script = ExtResource("1_prwox")
 
 [node name="PanelContainer" type="PanelContainer" parent="."]
@@ -95,8 +95,8 @@ layout_mode = 2
 size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("1_14ib6")
 theme_override_font_sizes/font_size = 72
-theme_override_styles/hover = SubResource("StyleBoxFlat_wp3el")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_4j5i6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_wp3el")
 text = "Retry"
 
 [node name="MainMenuButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer"]
@@ -104,8 +104,8 @@ process_mode = 3
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_14ib6")
 theme_override_font_sizes/font_size = 72
-theme_override_styles/hover = SubResource("StyleBoxFlat_isdfh")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_17l84")
+theme_override_styles/hover = SubResource("StyleBoxFlat_isdfh")
 text = "Main Menu"
 
 [node name="QuitButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer"]

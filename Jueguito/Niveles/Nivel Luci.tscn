@@ -1,7 +1,8 @@
-[gd_scene load_steps=26 format=4 uid="uid://ddcrk4wdn4rc4"]
+[gd_scene load_steps=27 format=4 uid="uid://ddcrk4wdn4rc4"]
 
 [ext_resource type="Texture2D" uid="uid://cs1qei0bqd7wi" path="res://Tilesets/Tileset.png" id="1_3tr1p"]
-[ext_resource type="Script" uid="uid://bsjl2dac47pvt" path="res://Jueguito/main.gd" id="2_2k5r6"]
+[ext_resource type="Script" path="res://Jueguito/main.gd" id="2_2k5r6"]
+[ext_resource type="PackedScene" uid="uid://dul3sw0yfwhha" path="res://FalseGoal.tscn" id="3_d41vg"]
 [ext_resource type="PackedScene" uid="uid://bdxibd28nv1rr" path="res://Jueguito/PP.tscn" id="3_ojtl8"]
 [ext_resource type="Texture2D" uid="uid://hil2gg8qvhwk" path="res://Sprites/jump.png" id="4_fha7e"]
 [ext_resource type="Texture2D" uid="uid://dcah5lj2mu1oo" path="res://Sprites/walk.png" id="5_5l1kp"]
@@ -9,8 +10,8 @@
 [ext_resource type="Texture2D" uid="uid://bd6purqcpoug6" path="res://Tilesets/Fondos/dark-rock-city-pixel-art-sa4ryxzgsbpv76hd.jpg" id="9_ugvfk"]
 [ext_resource type="Texture2D" uid="uid://cohjv0ey3x7l5" path="res://Tilesets/Fondos/black-screen-background-4k.png" id="10_irt8m"]
 [ext_resource type="PackedScene" uid="uid://hcs73hhq0d6g" path="res://spikes.tscn" id="11_ny1s4"]
-[ext_resource type="PackedScene" path="res://Enemigo.tscn" id="15_36cqf"]
-[ext_resource type="PackedScene" path="res://goal.tscn" id="17_vwbpo"]
+[ext_resource type="PackedScene" uid="uid://cudivo7is4xpu" path="res://Enemigo.tscn" id="15_36cqf"]
+[ext_resource type="PackedScene" uid="uid://0vxiwrg235uy" path="res://goal.tscn" id="17_vwbpo"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mv532"]
 resource_name = "Terreno"
@@ -240,14 +241,17 @@ tile_map_data = PackedByteArray("AAAAAAUAAQABAAMAAAD//wUAAQADAAIAAAD//wQAAQADAAE
 tile_set = SubResource("TileSet_bptlg")
 script = ExtResource("2_2k5r6")
 
+[node name="FalseGoal" parent="." instance=ExtResource("3_d41vg")]
+
 [node name="Player" parent="." groups=["player"] instance=ExtResource("3_ojtl8")]
 position = Vector2(10, 151)
 platform_wall_layers = 255
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
+visible = false
 sprite_frames = SubResource("SpriteFrames_ivhso")
-animation = &"jump"
-frame_progress = 0.842389
+animation = &"walk"
+frame_progress = 0.8355545
 
 [node name="PauseMenu" parent="." instance=ExtResource("7_3apr3")]
 
