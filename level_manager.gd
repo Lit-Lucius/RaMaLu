@@ -2,6 +2,8 @@ extends Node
 
 @export var main_menu: PackedScene
 @export var levels: Array[PackedScene]
+@export var you_won_scene: PackedScene     # Escena YOU WON
+@export var credits_scene: PackedScene     # Escena Créditos
 
 var current_level := 0
 
@@ -20,10 +22,13 @@ func go_next_level():
 	if current_level + 1 < levels.size():
 		load_level(current_level + 1)
 	else:
-		go_to_credits()
+		_show_you_won()
+
+func _show_you_won():
+	get_tree().change_scene_to_packed(you_won_scene)
 
 func go_to_main_menu():
 	get_tree().change_scene_to_packed(main_menu)
 
 func go_to_credits():
-	print("¡Fin del juego! Aquí iría la escena de créditos.")
+	get_tree().change_scene_to_packed(credits_scene)

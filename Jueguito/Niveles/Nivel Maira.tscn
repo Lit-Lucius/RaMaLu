@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=4 uid="uid://dpuvpfl1slj87"]
+[gd_scene load_steps=21 format=4 uid="uid://dpuvpfl1slj87"]
 
 [ext_resource type="Texture2D" uid="uid://cs1qei0bqd7wi" path="res://Tilesets/Tileset.png" id="1_doa8y"]
 [ext_resource type="Script" uid="uid://84os0kelleto" path="res://MairaLevel.gd" id="2_doa8y"]
@@ -11,9 +11,9 @@
 [ext_resource type="PackedScene" uid="uid://dul3sw0yfwhha" path="res://FalseGoal.tscn" id="11_rx4co"]
 [ext_resource type="PackedScene" uid="uid://vuj8om37s4wc" path="res://Jueguito/platform2.tscn" id="11_t7t2m"]
 [ext_resource type="Texture2D" uid="uid://bo8g6rajdmx0q" path="res://Tilesets/Fondos/Montañas.png" id="12_drh4i"]
-[ext_resource type="PackedScene" uid="uid://hcs73hhq0d6g" path="res://spikes.tscn" id="12_rx4co"]
 [ext_resource type="Texture2D" uid="uid://bpr2mel3agnvt" path="res://Tilesets/Fondos/Luna.png" id="13_fbc2n"]
 [ext_resource type="Texture2D" uid="uid://lcqy24y0bwd5" path="res://Tilesets/Fondos/Castillo.png" id="14_w1pix"]
+[ext_resource type="Script" uid="uid://bp4mm2xw1ihk2" path="res://Jueguito/vacio_arriba.gd" id="15_7hre0"]
 [ext_resource type="Texture2D" uid="uid://knvrbvjrbqyc" path="res://Tilesets/Fondos/Arbol.png" id="15_jmksd"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mv532"]
@@ -148,8 +148,22 @@ terrain_set_0/terrain_0/name = "Pasto"
 terrain_set_0/terrain_0/color = Color(0.71257126, 0, 0.32179344, 1)
 sources/1 = SubResource("TileSetAtlasSource_mv532")
 
+[sub_resource type="GDScript" id="GDScript_k7cbi"]
+script/source = "extends Area2D
+
+
+func _on_body_entered(body):
+	if body is CharacterBody2D and body.has_method(\"tomar_daño\"):
+		body.tomar_daño()
+"
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_7hre0"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_drh4i"]
+normal = Vector2(-0.00580233, 0.999983)
+distance = -123.97076
+
 [node name="Tile map layer" type="TileMapLayer"]
-position = Vector2(138, -59)
 tile_map_data = PackedByteArray("AAAAAAUAAQABAAMAAAABAAUAAQABAAMAAAACAAUAAQABAAMAAAADAAUAAQABAAMAAAAEAAUAAQABAAMAAAAFAAUAAQABAAMAAAAGAAUAAQABAAMAAAAHAAUAAQABAAMAAAAIAAUAAQABAAMAAAD9/wUAAQABAAMAAAD+/wUAAQABAAMAAAACAAIAAQAAAAMAAAADAAIAAQABAAMAAAAEAAIAAQACAAMAAAAJAAIAAQAAAAMAAAAKAAIAAQABAAMAAAALAAIAAQACAAMAAAAPAAIAAQAAAAMAAAAQAAIAAQABAAMAAAARAAIAAQACAAMAAAASAAIAAQAAAAMAAAATAAIAAQABAAMAAAAUAAIAAQACAAMAAAAMAAUAAQAAAAAAAAANAAUAAQABAAAAAAAOAAUAAQACAAAAAAAVAAIAAQAAAAAAAAAWAAIAAQABAAAAAAAXAAIAAQACAAAAAAAfAAYAAQAAAAAAAAAgAAYAAQABAAAAAAAhAAYAAQACAAAAAAAiAAYAAQAAAAAAAAAjAAYAAQABAAAAAAAkAAYAAQACAAAAAAAlAAMAAQADAAAAAAAlAAQAAQADAAEAAAAlAAUAAQADAAIAAAAlAAAAAQADAAAAAAAlAAEAAQADAAEAAAAlAAIAAQADAAIAAAAlAP3/AQADAAAAAAAlAP7/AQADAAEAAAAlAP//AQADAAIAAAAiAP3/AQAAAAAAAAAjAP3/AQABAAAAAAAkAP3/AQACAAAAAAAfAP3/AQAAAAAAAAAgAP3/AQABAAAAAAAhAP3/AQACAAAAAAD//wUAAQAAAAAAAAAXAP3/AQAAAAAAAAAYAP3/AQAAAAAAAAAZAP3/AQABAAAAAAAaAP3/AQACAAAAAAAPAP3/AQAAAAAAAAAQAP3/AQABAAAAAAARAP3/AQACAAAAAAAMAP3/AQAAAAAAAAANAP3/AQABAAAAAAAOAP3/AQACAAAAAAAJAP3/AQAAAAAAAAAKAP3/AQABAAAAAAALAP3/AQACAAAAAAD9//3/AQADAAAAAAD9//r/AQADAAAAAAD9//v/AQADAAEAAAD9//z/AQADAAIAAAAaAAAAAQAAAAAAAAAbAAAAAQABAAAAAAAcAAAAAQACAAAAAAAdAAAAAQAAAAAAAAAeAAAAAQABAAAAAAAfAAAAAQACAAAAAAAJAAAAAQAAAAAAAAAKAAAAAQABAAAAAAALAAAAAQACAAAAAAAGAAAAAQAAAAAAAAAHAAAAAQABAAAAAAAIAAAAAQACAAAAAAA=")
 tile_set = SubResource("TileSet_bptlg")
 script = ExtResource("2_doa8y")
@@ -175,6 +189,10 @@ position = Vector2(176, -332)
 
 [node name="Node2D5" parent="." instance=ExtResource("8_fbc2n")]
 position = Vector2(443, -2)
+invertido = true
+
+[node name="Node2D6" parent="." instance=ExtResource("8_fbc2n")]
+position = Vector2(918, -194)
 invertido = true
 
 [node name="Sprite2D4" type="Sprite2D" parent="."]
@@ -210,36 +228,11 @@ texture = ExtResource("10_jmksd")
 [node name="Platform2" parent="." instance=ExtResource("11_t7t2m")]
 position = Vector2(768, 176)
 
-[node name="PP" parent="." instance=ExtResource("3_rx4co")]
+[node name="Player" parent="." instance=ExtResource("3_rx4co")]
 position = Vector2(0, 152)
 
 [node name="FalseGoal" parent="." instance=ExtResource("11_rx4co")]
 position = Vector2(4, 2)
-
-[node name="pincho1" parent="." node_paths=PackedStringArray("plataforma") instance=ExtResource("12_rx4co")]
-position = Vector2(258, -2)
-rotation = 3.1415927
-plataforma = NodePath("")
-
-[node name="pincho2" parent="." node_paths=PackedStringArray("plataforma") instance=ExtResource("12_rx4co")]
-position = Vector2(267, -3)
-rotation = 3.1415927
-plataforma = NodePath("")
-
-[node name="pincho3" parent="." node_paths=PackedStringArray("plataforma") instance=ExtResource("12_rx4co")]
-position = Vector2(276, -3)
-rotation = 3.1415927
-plataforma = NodePath("")
-
-[node name="pincho4" parent="." node_paths=PackedStringArray("plataforma") instance=ExtResource("12_rx4co")]
-position = Vector2(286, -3)
-rotation = 3.1415927
-plataforma = NodePath("")
-
-[node name="pincho5" parent="." node_paths=PackedStringArray("plataforma") instance=ExtResource("12_rx4co")]
-position = Vector2(295, -3)
-rotation = 3.1415927
-plataforma = NodePath("")
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="."]
 
@@ -247,7 +240,7 @@ plataforma = NodePath("")
 motion_scale = Vector2(0.2, 0.2)
 
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Fondo rojo"]
-position = Vector2(878, 23.999992)
+position = Vector2(967, 165)
 scale = Vector2(9.86719, 8.97222)
 texture = ExtResource("11_7hre0")
 
@@ -316,3 +309,22 @@ position = Vector2(4, -11)
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Arboles"]
 position = Vector2(245, 87)
 texture = ExtResource("15_jmksd")
+
+[node name="Vacio Abajo" type="Area2D" parent="."]
+position = Vector2(36.010998, -1.7910826)
+script = SubResource("GDScript_k7cbi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vacio Abajo"]
+position = Vector2(319.989, 339.79108)
+shape = SubResource("WorldBoundaryShape2D_7hre0")
+
+[node name="Vacio Arriba" type="Area2D" parent="."]
+position = Vector2(24.248997, -42.82521)
+script = ExtResource("15_7hre0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vacio Arriba"]
+position = Vector2(50.751007, -18.17479)
+shape = SubResource("WorldBoundaryShape2D_drh4i")
+
+[connection signal="body_entered" from="Vacio Abajo" to="Vacio Abajo" method="_on_body_entered"]
+[connection signal="body_entered" from="Vacio Arriba" to="Vacio Arriba" method="_on_body_entered"]

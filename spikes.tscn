@@ -30,6 +30,3 @@ shape = SubResource("RectangleShape2D_8fhau")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ProximityArea"]
 position = Vector2(16, 0)
 shape = SubResource("RectangleShape2D_nrdsm")
-
-[connection signal="body_entered" from="ProximityArea" to="." method="_on_proximity_area_body_entered"]
-[connection signal="body_exited" from="ProximityArea" to="." method="_on_proximity_area_body_exited"]

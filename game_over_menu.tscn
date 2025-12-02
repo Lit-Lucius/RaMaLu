@@ -1,7 +1,8 @@
-[gd_scene load_steps=9 format=3 uid="uid://c7cd0hwe61gry"]
+[gd_scene load_steps=10 format=3 uid="uid://c7cd0hwe61gry"]
 
 [ext_resource type="FontFile" uid="uid://bva03fmegoqd" path="res://Font/stranger_back_in_the_night/Stranger back in the Night.ttf" id="1_14ib6"]
 [ext_resource type="Script" uid="uid://bjc4fc3tujtxi" path="res://game_over_menu.gd" id="1_prwox"]
+[ext_resource type="Texture2D" uid="uid://cohjv0ey3x7l5" path="res://Tilesets/Fondos/black-screen-background-4k.png" id="2_wp3el"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prwox"]
 bg_color = Color(0.301961, 0, 0, 0.690196)
@@ -52,6 +53,12 @@ corner_radius_bottom_left = 12
 [node name="GameOverMenu" type="CanvasLayer"]
 script = ExtResource("1_prwox")
 
+[node name="Sprite2D5" type="Sprite2D" parent="."]
+show_behind_parent = true
+position = Vector2(481, 348)
+scale = Vector2(3.777, 3)
+texture = ExtResource("2_wp3el")
+
 [node name="PanelContainer" type="PanelContainer" parent="."]
 process_mode = 3
 anchors_preset = 8
@@ -59,10 +66,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -51.5
-offset_top = -46.5
-offset_right = 51.5
-offset_bottom = 46.5
+offset_left = -128.0
+offset_top = -173.0
+offset_right = 108.0
+offset_bottom = 167.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4

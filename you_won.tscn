@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3 uid="uid://vcifyutof5wr"]
+
+[ext_resource type="Script" uid="uid://c76nf1jskhla7" path="res://you_won.gd" id="1_j5gld"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_j5gld")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
