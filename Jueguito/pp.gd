@@ -10,9 +10,10 @@ var direccion := 1        # 1 = derecha, -1 = izquierda
 var puede_girar := true
 var cooldown_giro := 0.15
 
-@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+
 @onready var left_area: Area2D = $Left
 @onready var right_area: Area2D = $Right
+@onready var sprite: AnimatedSprite2D = $Sprite2D
 
 func _ready() -> void:
 	# Aseguramos que los Area2D estén en modo de monitoreo (por si no lo pusiste en el editor)

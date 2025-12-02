@@ -1,11 +1,12 @@
-[gd_scene load_steps=5 format=3 uid="uid://32efpielfumy"]
+[gd_scene load_steps=6 format=3 uid="uid://32efpielfumy"]
 
 [ext_resource type="Script" uid="uid://60ne33he32ys" path="res://level_manager.gd" id="1_fvluo"]
 [ext_resource type="PackedScene" uid="uid://5en8jn4kxyvg" path="res://Jueguito/Main.tscn" id="2_gpfvb"]
 [ext_resource type="PackedScene" uid="uid://dploicyb1ey3p" path="res://Jueguito/main_menu.tscn" id="2_k1abw"]
 [ext_resource type="PackedScene" uid="uid://ddcrk4wdn4rc4" path="res://Jueguito/Niveles/Nivel Luci.tscn" id="4_k1abw"]
+[ext_resource type="PackedScene" uid="uid://dvdoi3jlesxbj" path="res://Jueguito/Niveles/Nivel Maira.tscn" id="5_5x5fn"]
 
 [node name="LevelManager" type="Node2D"]
 script = ExtResource("1_fvluo")
 main_menu = ExtResource("2_k1abw")
-levels = Array[PackedScene]([ExtResource("2_gpfvb"), ExtResource("4_k1abw"), null, null])
+levels = Array[PackedScene]([ExtResource("2_gpfvb"), ExtResource("4_k1abw"), ExtResource("5_5x5fn"), null])
