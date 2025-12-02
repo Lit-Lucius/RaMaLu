@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=4 uid="uid://bcpv4x4t5iu3t"]
+[gd_scene load_steps=28 format=4 uid="uid://bcpv4x4t5iu3t"]
 
 [ext_resource type="Texture2D" uid="uid://cs1qei0bqd7wi" path="res://Tilesets/Tileset.png" id="1_cnu82"]
 [ext_resource type="Script" path="res://Jueguito/main.gd" id="2_6lhec"]
@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://bc1ultnofghx2" path="res://Jueguito/platform.tscn" id="9_31ndp"]
 [ext_resource type="PackedScene" uid="uid://dul3sw0yfwhha" path="res://FalseGoal.tscn" id="11_cnu82"]
 [ext_resource type="PackedScene" uid="uid://hcs73hhq0d6g" path="res://spikes.tscn" id="11_v4dmf"]
+[ext_resource type="Texture2D" uid="uid://8yuq1w66y1i1" path="res://melody-c-alvarez-m-cueva.jpg" id="12_6lhec"]
+[ext_resource type="Texture2D" uid="uid://cohjv0ey3x7l5" path="res://Tilesets/Fondos/black-screen-background-4k.png" id="13_cmux6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mv532"]
 resource_name = "Terreno"
@@ -270,8 +272,9 @@ plataforma = NodePath("../Platform2")
 position = Vector2(2131.003, -166.63802)
 plataforma = NodePath("../Platform2")
 
-[node name="pincho3" parent="." instance=ExtResource("11_v4dmf")]
+[node name="pincho3" parent="." node_paths=PackedStringArray("plataforma") instance=ExtResource("11_v4dmf")]
 position = Vector2(2066.3345, -741.02295)
+plataforma = NodePath("../Platform3")
 
 [node name="pincho4" parent="." node_paths=PackedStringArray("plataforma") instance=ExtResource("11_v4dmf")]
 position = Vector2(2131.3389, -741.64575)
@@ -659,3 +662,33 @@ position = Vector2(1318.8518, -832.36163)
 position = Vector2(1097.3159, -740.6455)
 
 [node name="FalseGoal" parent="." instance=ExtResource("11_cnu82")]
+
+[node name="MelodyCAlvarezMCueva" type="Sprite2D" parent="."]
+show_behind_parent = true
+position = Vector2(1087.6503, -497.33838)
+scale = Vector2(1.17629, 1.6428282)
+texture = ExtResource("12_6lhec")
+
+[node name="Sprite2D4" type="Sprite2D" parent="."]
+show_behind_parent = true
+position = Vector2(-568.8842, -366.30704)
+scale = Vector2(1.0180583, 1.9160458)
+texture = ExtResource("13_cmux6")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Sprite2D4"]
+show_behind_parent = true
+position = Vector2(3265.6094, 132.7185)
+scale = Vector2(1.0180583, 1.9160458)
+texture = ExtResource("13_cmux6")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Sprite2D4/Sprite2D4"]
+show_behind_parent = true
+position = Vector2(-1636.6769, 248.46503)
+scale = Vector2(2.4157894, 0.3242921)
+texture = ExtResource("13_cmux6")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Sprite2D4/Sprite2D4/Sprite2D4"]
+show_behind_parent = true
+position = Vector2(-19.447754, -1926.2681)
+scale = Vector2(0.982262, 0.52190816)
+texture = ExtResource("13_cmux6")

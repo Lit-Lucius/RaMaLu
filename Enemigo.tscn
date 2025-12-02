@@ -46,7 +46,7 @@ height = 22.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p2sjk"]
 size = Vector2(18, 23)
 
-[node name="Node2D" type="CharacterBody2D"]
+[node name="Node2D" type="CharacterBody2D" groups=["enemigo"]]
 script = ExtResource("1_p2sjk")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
