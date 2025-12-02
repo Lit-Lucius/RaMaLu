@@ -1,7 +1,7 @@
 [gd_scene load_steps=28 format=4 uid="uid://bcpv4x4t5iu3t"]
 
 [ext_resource type="Texture2D" uid="uid://cs1qei0bqd7wi" path="res://Tilesets/Tileset.png" id="1_cnu82"]
-[ext_resource type="Script" uid="uid://bsjl2dac47pvt" path="res://Jueguito/main.gd" id="2_6lhec"]
+[ext_resource type="Script" path="res://Jueguito/main.gd" id="2_6lhec"]
 [ext_resource type="PackedScene" uid="uid://bdxibd28nv1rr" path="res://Jueguito/PP.tscn" id="3_cmux6"]
 [ext_resource type="Texture2D" uid="uid://hil2gg8qvhwk" path="res://Sprites/jump.png" id="4_vd37r"]
 [ext_resource type="Texture2D" uid="uid://dcah5lj2mu1oo" path="res://Sprites/walk.png" id="5_yhfrt"]
@@ -692,6 +692,3 @@ show_behind_parent = true
 position = Vector2(-19.447754, -1926.2681)
 scale = Vector2(0.982262, 0.52190816)
 texture = ExtResource("13_cmux6")
-
-[node name="FalseGoal2" parent="." instance=ExtResource("11_cnu82")]
-position = Vector2(4, 2)
