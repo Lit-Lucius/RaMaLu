@@ -1,4 +1,4 @@
 extends Control
 
-func _on_button_pressed():
-	LevelManager.go_to_main_menu()
+func _on_timer_timeout():
+	get_tree().quit()

@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3 uid="uid://bbr43wgysi31l"]
+
+[ext_resource type="Script" uid="uid://bqkdpqi2tyb2g" path="res://credits_scene.gd" id="1_buoty"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 305.0
+offset_top = 69.0
+offset_right = 345.0
+offset_bottom = 109.0
+script = ExtResource("1_buoty")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer"]
+layout_mode = 2

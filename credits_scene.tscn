@@ -4,31 +4,34 @@
 
 [node name="Control" type="Control"]
 layout_mode = 3
-anchors_preset = 0
-offset_left = 305.0
-offset_top = 69.0
-offset_right = 345.0
-offset_bottom = 109.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_buoty")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="TextLabel" type="RichTextLabel" parent="."]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_top = 122.0
+offset_right = 1152.0
+offset_bottom = 770.0
+bbcode_enabled = true
+text = "[center]
+[wave amp=30.0 freq=1.5][font_size=48][rainbow freq=1.0 sat=1.0 val=1.0]CREDITS[/rainbow][/font_size][/wave]
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[font_size=24]Juego creado por equipo RaMaLu[/font_size]
 
-[node name="Label2" type="Label" parent="VBoxContainer"]
-layout_mode = 2
-text = "CREDITS"
+[b]GandalfHardcore[/b] - Goal Sprite
+	[i]Shutterstock[/i] - Fondos Varios
+[b]RaMaLu[/b] - Tileset, Personaje principal, Enemigo y Fondo rojo
 
-[node name="Label" type="Label" parent="VBoxContainer"]
-layout_mode = 2
+[shake rate=20.0 level=10][tornado radius=10.0 freq=2.0][font_size=60][rainbow freq=1.5 sat=1.0 val=1.0]¡GRACIAS POR JUGAR![/rainbow][/font_size][/tornado][/shake]
+[/center]"
 
-[node name="Button" type="Button" parent="VBoxContainer"]
-layout_mode = 2
+[node name="Timer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+autostart = true
 
-[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
