@@ -1,6 +1,6 @@
 [gd_scene load_steps=28 format=4 uid="uid://5en8jn4kxyvg"]
 
-[ext_resource type="Script" path="res://Jueguito/main.gd" id="2_4vs1b"]
+[ext_resource type="Script" uid="uid://bsjl2dac47pvt" path="res://Jueguito/main.gd" id="2_4vs1b"]
 [ext_resource type="Texture2D" uid="uid://cs1qei0bqd7wi" path="res://Tilesets/Tileset.png" id="2_sxdp7"]
 [ext_resource type="PackedScene" uid="uid://bdxibd28nv1rr" path="res://Jueguito/PP.tscn" id="3_bxrgg"]
 [ext_resource type="Texture2D" uid="uid://dcah5lj2mu1oo" path="res://Sprites/walk.png" id="5_1xk04"]
@@ -14,7 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://hcs73hhq0d6g" path="res://spikes.tscn" id="13_7vouf"]
 [ext_resource type="PackedScene" uid="uid://c5veo2vjh70ol" path="res://tutorial_layer.tscn" id="14_6es4r"]
 [ext_resource type="PackedScene" uid="uid://cudivo7is4xpu" path="res://Enemigo.tscn" id="15_4vs1b"]
-[ext_resource type="Script" path="res://Jueguito/vacio_arriba.gd" id="16_owkiy"]
+[ext_resource type="Script" uid="uid://bp4mm2xw1ihk2" path="res://Jueguito/vacio_arriba.gd" id="16_owkiy"]
 [ext_resource type="PackedScene" uid="uid://0vxiwrg235uy" path="res://goal.tscn" id="17_gs4ih"]
 [ext_resource type="PackedScene" uid="uid://dul3sw0yfwhha" path="res://FalseGoal.tscn" id="17_ivhso"]
 

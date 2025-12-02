@@ -40,7 +40,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_6d6hb")
 }],
 "loop": true,
-"name": &"default",
+"name": &"walk",
 "speed": 5.0
 }]
 
@@ -357,6 +357,7 @@ shape = SubResource("CapsuleShape2D_01q66")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_4eauh")
+animation = &"walk"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

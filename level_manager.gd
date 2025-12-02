@@ -1,37 +1,29 @@
-extends Node2D
+extends Node
 
 @export var main_menu: PackedScene
 @export var levels: Array[PackedScene]
 
-# -1 significa que aún no se ha cargado ningún nivel
-var current_level: int = -1
+var current_level := 0
 
-# Carga un nivel por índice y actualiza current_level
-func load_level(index: int) -> void:
-	if index >= 0 and index < levels.size():
-		current_level = index
-		get_tree().change_scene_to_packed(levels[current_level])
-	else:
-		push_error("Índice de nivel inválido: " + str(index))
+func start_game():
+	current_level = 0
+	load_level(current_level)
 
-# Recargar el nivel actual (para Retry)
-func reload_current_level() -> void:
-	if current_level >= 0 and current_level < levels.size():
-		get_tree().change_scene_to_packed(levels[current_level])
-	else:
-		push_error("No hay nivel cargado para recargar.")
+func load_level(idx: int):
+	current_level = idx
+	get_tree().change_scene_to_packed(levels[current_level])
 
-# Avanzar al siguiente nivel
-func go_next_level() -> void:
+func reload_current_level():
+	load_level(current_level)
+
+func go_next_level():
 	if current_level + 1 < levels.size():
 		load_level(current_level + 1)
 	else:
 		go_to_credits()
 
-# Volver al menú principal
-func go_to_main_menu() -> void:
+func go_to_main_menu():
 	get_tree().change_scene_to_packed(main_menu)
 
-# Créditos / fin de juego
-func go_to_credits() -> void:
+func go_to_credits():
 	print("¡Fin del juego! Aquí iría la escena de créditos.")

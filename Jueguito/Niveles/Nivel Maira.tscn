@@ -1,16 +1,20 @@
-[gd_scene load_steps=14 format=4 uid="uid://dpuvpfl1slj87"]
+[gd_scene load_steps=18 format=4 uid="uid://dpuvpfl1slj87"]
 
 [ext_resource type="Texture2D" uid="uid://cs1qei0bqd7wi" path="res://Tilesets/Tileset.png" id="1_doa8y"]
-[ext_resource type="Script" path="res://MairaLevel.gd" id="2_doa8y"]
+[ext_resource type="Script" uid="uid://84os0kelleto" path="res://MairaLevel.gd" id="2_doa8y"]
 [ext_resource type="PackedScene" uid="uid://bdxibd28nv1rr" path="res://Jueguito/PP.tscn" id="3_rx4co"]
 [ext_resource type="PackedScene" uid="uid://lk21m8drj0me" path="res://Jueguito/pause_menu.tscn" id="6_7hre0"]
 [ext_resource type="PackedScene" uid="uid://0vxiwrg235uy" path="res://goal.tscn" id="7_drh4i"]
 [ext_resource type="PackedScene" uid="uid://cudivo7is4xpu" path="res://Enemigo.tscn" id="8_fbc2n"]
-[ext_resource type="Texture2D" uid="uid://bd6purqcpoug6" path="res://Tilesets/Fondos/dark-rock-city-pixel-art-sa4ryxzgsbpv76hd.jpg" id="9_w1pix"]
 [ext_resource type="Texture2D" uid="uid://cohjv0ey3x7l5" path="res://Tilesets/Fondos/black-screen-background-4k.png" id="10_jmksd"]
+[ext_resource type="Texture2D" uid="uid://v6ih2og8i0rp" path="res://Tilesets/Fondos/Fondo rojo.png" id="11_7hre0"]
 [ext_resource type="PackedScene" uid="uid://dul3sw0yfwhha" path="res://FalseGoal.tscn" id="11_rx4co"]
 [ext_resource type="PackedScene" uid="uid://vuj8om37s4wc" path="res://Jueguito/platform2.tscn" id="11_t7t2m"]
+[ext_resource type="Texture2D" uid="uid://bo8g6rajdmx0q" path="res://Tilesets/Fondos/Montañas.png" id="12_drh4i"]
 [ext_resource type="PackedScene" uid="uid://hcs73hhq0d6g" path="res://spikes.tscn" id="12_rx4co"]
+[ext_resource type="Texture2D" uid="uid://bpr2mel3agnvt" path="res://Tilesets/Fondos/Luna.png" id="13_fbc2n"]
+[ext_resource type="Texture2D" uid="uid://lcqy24y0bwd5" path="res://Tilesets/Fondos/Castillo.png" id="14_w1pix"]
+[ext_resource type="Texture2D" uid="uid://knvrbvjrbqyc" path="res://Tilesets/Fondos/Arbol.png" id="15_jmksd"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mv532"]
 resource_name = "Terreno"
@@ -145,7 +149,8 @@ terrain_set_0/terrain_0/color = Color(0.71257126, 0, 0.32179344, 1)
 sources/1 = SubResource("TileSetAtlasSource_mv532")
 
 [node name="Tile map layer" type="TileMapLayer"]
-tile_map_data = PackedByteArray("AAAAAAUAAQABAAMAAAABAAUAAQABAAMAAAACAAUAAQABAAMAAAADAAUAAQABAAMAAAAEAAUAAQABAAMAAAAFAAUAAQABAAMAAAAGAAUAAQABAAMAAAAHAAUAAQABAAMAAAAIAAUAAQABAAMAAAD9/wUAAQABAAMAAAD+/wUAAQABAAMAAAACAAIAAQAAAAMAAAADAAIAAQABAAMAAAAEAAIAAQACAAMAAAAJAAIAAQAAAAMAAAAKAAIAAQABAAMAAAALAAIAAQACAAMAAAAPAAIAAQAAAAMAAAAQAAIAAQABAAMAAAARAAIAAQACAAMAAAASAAIAAQAAAAMAAAATAAIAAQABAAMAAAAUAAIAAQACAAMAAAAMAAUAAQAAAAAAAAANAAUAAQABAAAAAAAOAAUAAQACAAAAAAAVAAIAAQAAAAAAAAAWAAIAAQABAAAAAAAXAAIAAQACAAAAAAAfAAYAAQAAAAAAAAAgAAYAAQABAAAAAAAhAAYAAQACAAAAAAAiAAYAAQAAAAAAAAAjAAYAAQABAAAAAAAkAAYAAQACAAAAAAAlAAMAAQADAAAAAAAlAAQAAQADAAEAAAAlAAUAAQADAAIAAAAlAAAAAQADAAAAAAAlAAEAAQADAAEAAAAlAAIAAQADAAIAAAAlAP3/AQADAAAAAAAlAP7/AQADAAEAAAAlAP//AQADAAIAAAAiAP3/AQAAAAAAAAAjAP3/AQABAAAAAAAkAP3/AQACAAAAAAAfAP3/AQAAAAAAAAAgAP3/AQABAAAAAAAhAP3/AQACAAAAAAAdAAEAAQAAAAAAAAAeAAEAAQABAAAAAAAfAAEAAQACAAAAAAAaAAEAAQAAAAAAAAAbAAEAAQABAAAAAAAcAAEAAQACAAAAAAD//wUAAQAAAAAAAAAXAP3/AQAAAAAAAAAYAP3/AQAAAAAAAAAZAP3/AQABAAAAAAAaAP3/AQACAAAAAAAPAP3/AQAAAAAAAAAQAP3/AQABAAAAAAARAP3/AQACAAAAAAAMAP3/AQAAAAAAAAANAP3/AQABAAAAAAAOAP3/AQACAAAAAAAJAP3/AQAAAAAAAAAKAP3/AQABAAAAAAALAP3/AQACAAAAAAD9/wAAAQADAAAAAAD9/wEAAQADAAEAAAD9/wIAAQADAAIAAAD9//3/AQADAAAAAAD9//7/AQADAAEAAAD9////AQADAAIAAAD9//r/AQADAAAAAAD9//v/AQADAAEAAAD9//z/AQADAAIAAAAFAAEAAQAAAAAAAAAGAAEAAQABAAAAAAAHAAEAAQACAAAAAAA=")
+position = Vector2(138, -59)
+tile_map_data = PackedByteArray("AAAAAAUAAQABAAMAAAABAAUAAQABAAMAAAACAAUAAQABAAMAAAADAAUAAQABAAMAAAAEAAUAAQABAAMAAAAFAAUAAQABAAMAAAAGAAUAAQABAAMAAAAHAAUAAQABAAMAAAAIAAUAAQABAAMAAAD9/wUAAQABAAMAAAD+/wUAAQABAAMAAAACAAIAAQAAAAMAAAADAAIAAQABAAMAAAAEAAIAAQACAAMAAAAJAAIAAQAAAAMAAAAKAAIAAQABAAMAAAALAAIAAQACAAMAAAAPAAIAAQAAAAMAAAAQAAIAAQABAAMAAAARAAIAAQACAAMAAAASAAIAAQAAAAMAAAATAAIAAQABAAMAAAAUAAIAAQACAAMAAAAMAAUAAQAAAAAAAAANAAUAAQABAAAAAAAOAAUAAQACAAAAAAAVAAIAAQAAAAAAAAAWAAIAAQABAAAAAAAXAAIAAQACAAAAAAAfAAYAAQAAAAAAAAAgAAYAAQABAAAAAAAhAAYAAQACAAAAAAAiAAYAAQAAAAAAAAAjAAYAAQABAAAAAAAkAAYAAQACAAAAAAAlAAMAAQADAAAAAAAlAAQAAQADAAEAAAAlAAUAAQADAAIAAAAlAAAAAQADAAAAAAAlAAEAAQADAAEAAAAlAAIAAQADAAIAAAAlAP3/AQADAAAAAAAlAP7/AQADAAEAAAAlAP//AQADAAIAAAAiAP3/AQAAAAAAAAAjAP3/AQABAAAAAAAkAP3/AQACAAAAAAAfAP3/AQAAAAAAAAAgAP3/AQABAAAAAAAhAP3/AQACAAAAAAD//wUAAQAAAAAAAAAXAP3/AQAAAAAAAAAYAP3/AQAAAAAAAAAZAP3/AQABAAAAAAAaAP3/AQACAAAAAAAPAP3/AQAAAAAAAAAQAP3/AQABAAAAAAARAP3/AQACAAAAAAAMAP3/AQAAAAAAAAANAP3/AQABAAAAAAAOAP3/AQACAAAAAAAJAP3/AQAAAAAAAAAKAP3/AQABAAAAAAALAP3/AQACAAAAAAD9//3/AQADAAAAAAD9//r/AQADAAAAAAD9//v/AQADAAEAAAD9//z/AQADAAIAAAAaAAAAAQAAAAAAAAAbAAAAAQABAAAAAAAcAAAAAQACAAAAAAAdAAAAAQAAAAAAAAAeAAAAAQABAAAAAAAfAAAAAQACAAAAAAAJAAAAAQAAAAAAAAAKAAAAAQABAAAAAAALAAAAAQACAAAAAAAGAAAAAQAAAAAAAAAHAAAAAQABAAAAAAAIAAAAAQACAAAAAAA=")
 tile_set = SubResource("TileSet_bptlg")
 script = ExtResource("2_doa8y")
 
@@ -159,8 +164,8 @@ scale = Vector2(-1, 1)
 position = Vector2(243.12553, 151.41324)
 
 [node name="Node2D2" parent="." instance=ExtResource("8_fbc2n")]
-position = Vector2(655.3855, 107.80457)
-rotation = 3.1415927
+position = Vector2(507, 110)
+invertido = true
 
 [node name="Node2D3" parent="." instance=ExtResource("8_fbc2n")]
 position = Vector2(656, 48)
@@ -169,14 +174,8 @@ position = Vector2(656, 48)
 position = Vector2(176, -332)
 
 [node name="Node2D5" parent="." instance=ExtResource("8_fbc2n")]
-position = Vector2(424, -48)
-
-[node name="Sprite2D" type="Sprite2D" parent="."]
-show_behind_parent = true
-position = Vector2(560, -200)
-rotation = 0.0058023594
-scale = Vector2(0.69115263, 0.8555673)
-texture = ExtResource("9_w1pix")
+position = Vector2(443, -2)
+invertido = true
 
 [node name="Sprite2D4" type="Sprite2D" parent="."]
 show_behind_parent = true
@@ -186,55 +185,134 @@ texture = ExtResource("10_jmksd")
 
 [node name="Sprite2D3" type="Sprite2D" parent="."]
 show_behind_parent = true
-position = Vector2(851.50806, -886.3778)
+position = Vector2(842, -629)
 scale = Vector2(2.116072, 1)
 texture = ExtResource("10_jmksd")
 
 [node name="Sprite2D5" type="Sprite2D" parent="."]
 show_behind_parent = true
-position = Vector2(328.00003, 696)
+position = Vector2(368, 800)
+scale = Vector2(1.2589029, 1)
+texture = ExtResource("10_jmksd")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Sprite2D5"]
+show_behind_parent = true
+position = Vector2(986.57324, 2.000061)
+scale = Vector2(1.2589029, 1)
+texture = ExtResource("10_jmksd")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Sprite2D5/Sprite2D5"]
+show_behind_parent = true
+position = Vector2(398.14838, -754.00006)
 scale = Vector2(1.2589029, 1)
 texture = ExtResource("10_jmksd")
 
 [node name="Platform2" parent="." instance=ExtResource("11_t7t2m")]
 position = Vector2(768, 176)
 
-[node name="SpikesGroup" type="Node2D" parent="."]
-position = Vector2(1544, 256)
-rotation = 3.1415927
-
-[node name="Node2D3" parent="SpikesGroup" instance=ExtResource("12_rx4co")]
-position = Vector2(30.000843, 0.057926267)
-rotation = -0.00580236
-
-[node name="ProximityArea2" type="Area2D" parent="SpikesGroup/Node2D3"]
-position = Vector2(-10, -0.093)
-
-[node name="Node2D" parent="SpikesGroup" instance=ExtResource("12_rx4co")]
-position = Vector2(10.000099, -0.012024049)
-rotation = -0.00580236
-
-[node name="ProximityArea2" type="Area2D" parent="SpikesGroup/Node2D"]
-position = Vector2(10, 0.093)
-
-[node name="Node2D4" parent="SpikesGroup" instance=ExtResource("12_rx4co")]
-position = Vector2(39.9996, -0.18609385)
-rotation = -0.005802361
-
-[node name="ProximityArea2" type="Area2D" parent="SpikesGroup/Node2D4"]
-
-[node name="Node2D2" parent="SpikesGroup" instance=ExtResource("12_rx4co")]
-rotation = -0.005802361
-
-[node name="ProximityArea2" type="Area2D" parent="SpikesGroup/Node2D2"]
-
-[node name="Node2D5" parent="SpikesGroup" instance=ExtResource("12_rx4co")]
-position = Vector2(20.000473, 0.022951111)
-rotation = -0.005802361
-
-[node name="ProximityArea2" type="Area2D" parent="SpikesGroup/Node2D5"]
-
 [node name="PP" parent="." instance=ExtResource("3_rx4co")]
 position = Vector2(0, 152)
 
 [node name="FalseGoal" parent="." instance=ExtResource("11_rx4co")]
+position = Vector2(4, 2)
+
+[node name="pincho1" parent="." node_paths=PackedStringArray("plataforma") instance=ExtResource("12_rx4co")]
+position = Vector2(258, -2)
+rotation = 3.1415927
+plataforma = NodePath("")
+
+[node name="pincho2" parent="." node_paths=PackedStringArray("plataforma") instance=ExtResource("12_rx4co")]
+position = Vector2(267, -3)
+rotation = 3.1415927
+plataforma = NodePath("")
+
+[node name="pincho3" parent="." node_paths=PackedStringArray("plataforma") instance=ExtResource("12_rx4co")]
+position = Vector2(276, -3)
+rotation = 3.1415927
+plataforma = NodePath("")
+
+[node name="pincho4" parent="." node_paths=PackedStringArray("plataforma") instance=ExtResource("12_rx4co")]
+position = Vector2(286, -3)
+rotation = 3.1415927
+plataforma = NodePath("")
+
+[node name="pincho5" parent="." node_paths=PackedStringArray("plataforma") instance=ExtResource("12_rx4co")]
+position = Vector2(295, -3)
+rotation = 3.1415927
+plataforma = NodePath("")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="Fondo rojo" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.2, 0.2)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Fondo rojo"]
+position = Vector2(878, 23.999992)
+scale = Vector2(9.86719, 8.97222)
+texture = ExtResource("11_7hre0")
+
+[node name="Sprite2D4" type="Sprite2D" parent="ParallaxBackground/Fondo rojo/Sprite2D"]
+position = Vector2(897, 88)
+texture = ExtResource("12_drh4i")
+
+[node name="Sprite2D5" type="Sprite2D" parent="ParallaxBackground/Fondo rojo/Sprite2D"]
+position = Vector2(897, 88)
+texture = ExtResource("12_drh4i")
+
+[node name="Sprite2D6" type="Sprite2D" parent="ParallaxBackground/Fondo rojo/Sprite2D"]
+position = Vector2(895, 87)
+texture = ExtResource("12_drh4i")
+
+[node name="Montañas" type="ParallaxLayer" parent="ParallaxBackground"]
+position = Vector2(-13, -60)
+motion_scale = Vector2(1.1, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Montañas"]
+position = Vector2(130, 88)
+texture = ExtResource("12_drh4i")
+
+[node name="Sprite2D2" type="Sprite2D" parent="ParallaxBackground/Montañas"]
+position = Vector2(386, 88)
+texture = ExtResource("12_drh4i")
+
+[node name="Sprite2D3" type="Sprite2D" parent="ParallaxBackground/Montañas"]
+position = Vector2(642, 88)
+texture = ExtResource("12_drh4i")
+
+[node name="Sprite2D4" type="Sprite2D" parent="ParallaxBackground/Montañas"]
+position = Vector2(895, 87)
+texture = ExtResource("12_drh4i")
+
+[node name="Sprite2D5" type="Sprite2D" parent="ParallaxBackground/Montañas"]
+position = Vector2(1152, 88)
+texture = ExtResource("12_drh4i")
+
+[node name="Sprite2D6" type="Sprite2D" parent="ParallaxBackground/Montañas"]
+position = Vector2(1408, 88)
+texture = ExtResource("12_drh4i")
+
+[node name="Sprite2D7" type="Sprite2D" parent="ParallaxBackground/Montañas"]
+position = Vector2(1664, 88)
+texture = ExtResource("12_drh4i")
+
+[node name="Sprite2D8" type="Sprite2D" parent="ParallaxBackground/Montañas"]
+position = Vector2(1920, 88)
+texture = ExtResource("12_drh4i")
+
+[node name="Escenario unico" type="ParallaxLayer" parent="ParallaxBackground"]
+position = Vector2(8, 7)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Escenario unico"]
+position = Vector2(525, 63)
+texture = ExtResource("13_fbc2n")
+
+[node name="Sprite2D2" type="Sprite2D" parent="ParallaxBackground/Escenario unico"]
+position = Vector2(841, 74)
+texture = ExtResource("14_w1pix")
+
+[node name="Arboles" type="ParallaxLayer" parent="ParallaxBackground"]
+position = Vector2(4, -11)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Arboles"]
+position = Vector2(245, 87)
+texture = ExtResource("15_jmksd")
