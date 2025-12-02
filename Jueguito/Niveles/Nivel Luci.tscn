@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=4 uid="uid://ddcrk4wdn4rc4"]
+[gd_scene load_steps=26 format=4 uid="uid://ddcrk4wdn4rc4"]
 
 [ext_resource type="Texture2D" uid="uid://cs1qei0bqd7wi" path="res://Tilesets/Tileset.png" id="1_3tr1p"]
 [ext_resource type="Script" path="res://Jueguito/main.gd" id="2_2k5r6"]
@@ -8,8 +8,9 @@
 [ext_resource type="PackedScene" uid="uid://lk21m8drj0me" path="res://Jueguito/pause_menu.tscn" id="7_3apr3"]
 [ext_resource type="Texture2D" uid="uid://bd6purqcpoug6" path="res://Tilesets/Fondos/dark-rock-city-pixel-art-sa4ryxzgsbpv76hd.jpg" id="9_ugvfk"]
 [ext_resource type="Texture2D" uid="uid://cohjv0ey3x7l5" path="res://Tilesets/Fondos/black-screen-background-4k.png" id="10_irt8m"]
-[ext_resource type="PackedScene" uid="uid://cudivo7is4xpu" path="res://Enemigo.tscn" id="15_36cqf"]
-[ext_resource type="PackedScene" uid="uid://0vxiwrg235uy" path="res://goal.tscn" id="17_vwbpo"]
+[ext_resource type="PackedScene" uid="uid://hcs73hhq0d6g" path="res://spikes.tscn" id="11_ny1s4"]
+[ext_resource type="PackedScene" path="res://Enemigo.tscn" id="15_36cqf"]
+[ext_resource type="PackedScene" path="res://goal.tscn" id="17_vwbpo"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mv532"]
 resource_name = "Terreno"
@@ -283,7 +284,7 @@ texture = ExtResource("9_ugvfk")
 
 [node name="Sprite2D2" type="Sprite2D" parent="."]
 show_behind_parent = true
-position = Vector2(1273.6606, 50.40305)
+position = Vector2(1268.7058, 54.362362)
 scale = Vector2(1.0040399, 1)
 texture = ExtResource("10_irt8m")
 
@@ -304,3 +305,27 @@ show_behind_parent = true
 position = Vector2(201.55446, 678.42377)
 scale = Vector2(1.2589029, 1)
 texture = ExtResource("10_irt8m")
+
+[node name="Node2D6" parent="." instance=ExtResource("11_ny1s4")]
+position = Vector2(279.36084, -61.38009)
+
+[node name="Node2D7" parent="." instance=ExtResource("11_ny1s4")]
+position = Vector2(289.36066, -61.322067)
+
+[node name="Node2D8" parent="." instance=ExtResource("11_ny1s4")]
+position = Vector2(299.3605, -61.264046)
+
+[node name="Node2D9" parent="." instance=ExtResource("11_ny1s4")]
+position = Vector2(389.03012, -348.7486)
+
+[node name="Node2D10" parent="." instance=ExtResource("11_ny1s4")]
+position = Vector2(401.0299, -348.679)
+
+[node name="Node2D11" parent="." instance=ExtResource("11_ny1s4")]
+position = Vector2(412.02972, -348.61514)
+
+[node name="Node2D12" parent="." instance=ExtResource("11_ny1s4")]
+position = Vector2(104.915016, -157.39389)
+
+[node name="Node2D13" parent="." instance=ExtResource("11_ny1s4")]
+position = Vector2(114.914856, -157.33588)
