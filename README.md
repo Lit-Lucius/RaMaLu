@@ -18,12 +18,3 @@ Godot 4.5 y GDScript.
 | ← → | Mover plataformas |
 | ↓ | Ocultar un pincho destruible cercano |
 | P | Pausa |
-
-## Mi aporte
-
-- Mecánica de cambio de gravedad y animaciones de salto del personaje.
-- Terreno, fondos y trabajo en niveles, incluido el nivel final con meta falsa.
-- Gestor de niveles, pinchos y movimiento de enemigos.
-- Ajustes a la escena de créditos.
-
-Proyecto grupal.
